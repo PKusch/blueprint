@@ -1,0 +1,80 @@
+import { useMemo, useState } from 'react'
+import { QUESTIONS } from './data/questions.js'
+import { skillById, DOMAINS } from './data/exam.js'
+import { nextQuestions } from './progress.js'
+import { arrange } from './arrange.js'
+
+export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDiagram }) {
+  const [domain, setDomain] = useState(0)
+  const pool = useMemo(() => {
+    let qs = QUESTIONS
+    if (onlySkill) qs = qs.filter((q) => q.skill === onlySkill)
+    else if (domain) qs = qs.filter((q) => skillById[q.skill].domain === domain)
+    return nextQuestions(progress, qs)
+    // The order is fixed when the filter changes, not after every answer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onlySkill, domain])
+  const [index, setIndex] = useState(0)
+  const [picked, setPicked] = useState(null)
+  const q = pool[index % Math.max(pool.length, 1)]
+
+  if (!q) return <p>No questions here yet.</p>
+  const skill = skillById[q.skill]
+  const shown = arrange(q)
+  const done = picked !== null
+
+  const choose = (i) => {
+    if (done) return
+    setPicked(i)
+    onAnswer(q.id, i === shown.answer)
+  }
+  const next = () => {
+    setPicked(null)
+    setIndex(index + 1)
+  }
+
+  return (
+    <section aria-labelledby="quiz-title" className="quiz">
+      <h2 id="quiz-title">Practice questions</h2>
+      {onlySkill ? (
+        <p className="lede">Only: <strong>{skillById[onlySkill].question}</strong> <button type="button" className="link" onClick={onClearSkill}>Show all questions</button></p>
+      ) : (
+        <label className="filter">Area:{' '}
+          <select value={domain} onChange={(e) => { setDomain(Number(e.target.value)); setIndex(0); setPicked(null) }}>
+            <option value={0}>All seven areas</option>
+            {DOMAINS.map((d) => <option key={d.id} value={d.id}>{d.id}. {d.plain}</option>)}
+          </select>
+        </label>
+      )}
+      <p className="muted">Question {(index % pool.length) + 1} of {pool.length}. Ones you got wrong come back first.</p>
+
+      <article className="question">
+        <p className="kicker">Domain {skill.domain} · {skill.question}</p>
+        <p className="stem">{q.stem}</p>
+        <ol className="options" type="A">
+          {shown.options.map((o, i) => {
+            const state = !done ? '' : i === shown.answer ? 'correct' : i === picked ? 'wrong' : 'dim'
+            return (
+              <li key={i}>
+                <button type="button" className={state} onClick={() => choose(i)} disabled={done && i !== picked && i !== shown.answer} aria-pressed={picked === i}>
+                  {o}
+                </button>
+              </li>
+            )
+          })}
+        </ol>
+        {done && (
+          <div className={`verdict ${picked === shown.answer ? 'right' : 'risky'}`} role="status">
+            <p className="big">{picked === shown.answer ? 'Correct.' : 'Not quite.'}</p>
+            <p>{q.why}</p>
+            <p className="source">Skill: <em>{skill.name}</em>{q.source && <> · <a href={q.source} target="_blank" rel="noreferrer">Claude docs</a></>}</p>
+            <div className="actions">
+              <button type="button" onClick={next}>Next question</button>
+              {q.diagram && <button type="button" className="secondary" onClick={() => onDiagram(q.diagram)}>See it as a diagram</button>}
+            </div>
+          </div>
+        )}
+      </article>
+    </section>
+  )
+}
