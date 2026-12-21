@@ -2,9 +2,9 @@
 
 # Blueprint
 
-**See how AI systems built on Claude fit together.**
+**Understand the decisions, not the code.**
 
-An unofficial, visual study guide for the Claude Certified Architect – Professional exam, written for people who don't write code.
+An unofficial, visual study guide for the Claude Certified Architect – Professional exam, written for people who don't write code. Twelve ideas drawn as pictures, the whole exam on one page, and practice with a timed mock exam.
 
 [**Open it**](https://pkusch.github.io/blueprint/) · [What's inside](#whats-inside) · [Where the facts come from](#where-the-facts-come-from) · [Run it](#run-it-yourself)
 
@@ -16,7 +16,7 @@ An unofficial, visual study guide for the Claude Certified Architect – Profess
 
 ## Why it exists
 
-The Professional exam asks you to make the right call in a business situation: where a person must approve, why a customer got charged twice, which risk to deal with first. Most study material for it is long text and question banks written for engineers. Blueprint starts from the business question and shows the answer as something you can click.
+The Professional exam asks you to make the right call in a business situation: where a person must approve, why a guest got booked twice, which risk to deal with first. Most study material for it is long text and question banks written for engineers. Blueprint starts from the business question and shows the answer as a picture you can click.
 
 ## What's inside
 
@@ -25,6 +25,7 @@ The Professional exam asks you to make the right call in a business situation: w
 | **1** | **Learn the ideas** | 12 ideas behind every exam question, each drawn as a picture |
 | **2** | **Study the exam** | The whole exam on one page, plus two diagrams you can change |
 | **3** | **Drill for the day** | 21 practice questions and a timed mock exam |
+| | **About the exam** | Length, pass mark, price, retakes and the seven areas, from the official guide |
 
 Your progress stays in your browser. Nothing is sent anywhere.
 
@@ -51,7 +52,7 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 ### 3 · Drill for the day
 
-21 practice questions, three for each area. Each one explains why the right answer wins and what is wrong with the others, and questions you miss come back first. The timed mock exam runs them all at the real exam's pace (120 minutes for 70 questions) with no answers until you hand in, then shows your score by area.
+21 practice questions, three for each area. Each one explains why the right answer wins and what is wrong with the others, and questions you miss come back first. The timed mock exam runs all 21 at the real exam's pace (120 minutes for 70 questions, so 36 minutes here) with no answers until you hand in, then shows your score by area.
 
 <p align="center"><img src="docs/screens/practice-2.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 
