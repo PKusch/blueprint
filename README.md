@@ -16,19 +16,22 @@ The Professional exam asks you to make the right call in a business situation: w
 
 ## What's inside
 
-- **The exam on one page.** All seven areas of the exam, each as wide as its share of the marks, with the 39 skills inside as plain questions ("Where must a person say yes?"). Each skill turns green or amber as you practise.
-- **Diagrams you work, not read.**
-  - *Where must a person say yes?* A six-step booking agent. Add and remove approvals until nothing dangerous is open and nobody waits for no reason.
-  - *Why did the guest get booked twice?* A timeline of a slow booking. Try four fixes and see which one stops the double booking, and which only make it rarer.
-- **21 practice questions**, three for each area, each explaining why the right answer wins and what is wrong with the others. Questions you miss come back first.
-- **The exam at a glance**: length, pass mark, fee, retakes.
+Three steps, in order.
+
+**1. Learn the ideas.** Twelve ideas sit under every question in the exam: the model, its instructions, the context window, cost and caching, tools, agents, MCP, finding information, Skills, evaluations, guardrails, and where Claude runs. Each has its own picture, the idea in plain words, an everyday comparison, why an architect needs it, the trap the exam sets, and links to the exam skills that use it.
+
+**2. Study the exam.** All seven areas of the exam on one page, each as wide as its share of the marks, with the 39 skills inside as plain questions ("Where must a person say yes?"). Two diagrams you work rather than read:
+- *Where must a person say yes?* A six-step booking agent. Add and remove approvals until nothing dangerous is open and nobody waits for no reason.
+- *Why did the guest get booked twice?* A timeline of a slow booking. Try four fixes and see which one stops the double booking, and which only make it rarer.
+
+**3. Drill for the day.** 21 practice questions, three for each area, each explaining why the right answer wins and what is wrong with the others; questions you miss come back first. A timed mock exam runs them all at the real exam's pace (120 minutes for 70 questions) with no answers until you hand in, then shows your score by area.
 
 Your progress stays in your browser. Nothing is sent anywhere.
 
 ## Where the facts come from
 
 - Exam facts, the seven areas, their weights and the 39 skills come from Anthropic's [Claude Certified Architect – Professional Exam Guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf), version 1.1, effective 7 December 2026. Skill names are the guide's; the plain-words explanations are this project's.
-- Technical points are checked against the [Claude documentation](https://platform.claude.com/docs); questions that lean on a specific page link to it.
+- The twelve ideas are checked against the [Claude documentation](https://platform.claude.com/docs) (read 21 December 2026); each idea page links the pages it rests on. Questions that lean on a specific page link to it too.
 - The practice questions are written for this project. None is copied from the exam or from the guide's sample questions.
 
 Anthropic can change the exam without notice. Check the current guide before you book.
@@ -48,7 +51,7 @@ npm install
 npm run dev
 ```
 
-`npm test` checks the exam data against the guide (seven weights adding to 100, 39 skills), every question's answer, that right answers are not given away by length or position, and the logic behind both diagrams.
+`npm test` checks the exam data against the guide (seven weights adding to 100, 39 skills), every question's answer, that right answers are not given away by length or position, that every idea points at real exam skills and has a picture, the mock exam's timing and scoring, and the logic behind both diagrams.
 
 ## Licence
 

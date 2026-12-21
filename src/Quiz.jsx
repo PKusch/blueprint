@@ -35,7 +35,7 @@ export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDi
 
   return (
     <section aria-labelledby="quiz-title" className="quiz">
-      <h2 id="quiz-title">Practice questions</h2>
+      <h2 id="quiz-title">Practice by area</h2>
       {onlySkill ? (
         <p className="lede">Only: <strong>{skillById[onlySkill].question}</strong> <button type="button" className="link" onClick={onClearSkill}>Show all questions</button></p>
       ) : (

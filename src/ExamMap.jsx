@@ -7,8 +7,8 @@ const STATUS_WORDS = { new: 'Not tried yet', shaky: 'Needs another look', solid:
 
 // The whole exam on one screen: each domain is a block whose width is its share
 // of the exam, and each skill inside it is a tile coloured by how well it is known.
-export default function ExamMap({ progress, onPractise, onDiagram }) {
-  const [open, setOpen] = useState(null)
+export default function ExamMap({ progress, onPractise, onDiagram, initialOpen = null }) {
+  const [open, setOpen] = useState(initialOpen)
   const skill = open ? skillById[open] : null
   const card = useRef(null)
   // The card sits below the map; bring it into view when a skill is picked.
@@ -16,6 +16,7 @@ export default function ExamMap({ progress, onPractise, onDiagram }) {
 
   return (
     <section aria-labelledby="map-title">
+      <p className="kicker">Step 2 of 3</p>
       <h2 id="map-title">The exam on one page</h2>
       <p className="lede">
         Seven areas, 39 skills. Each block is as wide as its share of the scored questions.

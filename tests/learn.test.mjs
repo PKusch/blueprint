@@ -1,0 +1,69 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { CONCEPTS } from '../src/data/concepts.js'
+import { skillById } from '../src/data/exam.js'
+import { QUESTIONS } from '../src/data/questions.js'
+import { timeLimit, scoreMock, buildMock, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
+import { arrange } from '../src/arrange.js'
+import { loadSeen, saveSeen } from '../src/seen.js'
+
+test('twelve ideas, each complete and pointing at real exam skills', () => {
+  assert.equal(CONCEPTS.length, 12)
+  assert.equal(new Set(CONCEPTS.map((c) => c.id)).size, 12)
+  for (const c of CONCEPTS) {
+    for (const k of ['title', 'oneLine', 'like', 'why', 'watch']) assert.ok(c[k]?.length > 10, `${c.id}.${k}`)
+    assert.ok(c.plain.length >= 2, c.id)
+    assert.ok(c.skills.length >= 2, c.id)
+    for (const s of c.skills) assert.ok(skillById[s], `${c.id}: unknown skill ${s}`)
+    assert.ok(c.sources.length >= 1, c.id)
+    for (const u of c.sources) assert.match(u, /^https:\/\//, c.id)
+  }
+})
+
+test('every picture named by an idea exists', async () => {
+  // Pictures.jsx is JSX, so check the names in its source instead of importing it.
+  const { readFileSync } = await import('node:fs')
+  const src = readFileSync(new URL('../src/Pictures.jsx', import.meta.url), 'utf8')
+  const block = src.slice(src.indexOf('export const PICTURES'))
+  for (const c of CONCEPTS) assert.match(block, new RegExp(`\\b${c.picture}:`), c.picture)
+})
+
+test('mock exam keeps the real pace of 120 minutes for 70 questions', () => {
+  assert.ok(Math.abs(SECONDS_PER_QUESTION - 102.857) < 0.01)
+  assert.equal(timeLimit(70), 7200)
+  assert.equal(clock(timeLimit(21)), '36:00')
+  assert.equal(clock(-5), '0:00')
+})
+
+test('mock exam uses every question once', () => {
+  let n = 0
+  const order = buildMock(QUESTIONS, () => ((n = (n * 9301 + 49297) % 233280) / 233280))
+  assert.equal(order.length, QUESTIONS.length)
+  assert.equal(new Set(order.map((q) => q.id)).size, QUESTIONS.length)
+})
+
+test('mock exam scoring counts right, wrong and blank, per domain', () => {
+  const picks = {}
+  QUESTIONS.forEach((q, i) => {
+    const shown = arrange(q)
+    if (i % 3 === 0) picks[q.id] = shown.answer
+    else if (i % 3 === 1) picks[q.id] = (shown.answer + 1) % 4
+  })
+  const r = scoreMock(QUESTIONS, picks)
+  assert.equal(r.total, QUESTIONS.length)
+  assert.equal(r.correct, Math.ceil(QUESTIONS.length / 3))
+  assert.equal(r.unanswered, Math.floor(QUESTIONS.length / 3))
+  assert.equal(r.byDomain.reduce((n, d) => n + d.total, 0), QUESTIONS.length)
+  assert.equal(r.byDomain.reduce((n, d) => n + d.correct, 0), r.correct)
+})
+
+test('read ideas are remembered, and junk in storage is ignored', () => {
+  const box = new Map()
+  const storage = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v) }
+  saveSeen(new Set(['model', 'tools']), storage)
+  assert.deepEqual([...loadSeen(storage)].sort(), ['model', 'tools'])
+  box.set('blueprint-seen-v1', JSON.stringify(['model', 'nonsense', 3]))
+  assert.deepEqual([...loadSeen(storage)], ['model'])
+  box.set('blueprint-seen-v1', '{broken')
+  assert.equal(loadSeen(storage).size, 0)
+})

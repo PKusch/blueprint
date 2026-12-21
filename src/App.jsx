@@ -1,41 +1,54 @@
 import { useEffect, useState } from 'react'
+import Home from './Home.jsx'
+import Learn from './Learn.jsx'
 import ExamMap from './ExamMap.jsx'
 import GateDiagram from './GateDiagram.jsx'
 import RetryDiagram from './RetryDiagram.jsx'
 import Quiz from './Quiz.jsx'
+import MockExam from './MockExam.jsx'
 import ExamFacts from './ExamFacts.jsx'
 import { load, save, record, summary } from './progress.js'
+import { loadSeen, saveSeen } from './seen.js'
 import { QUESTIONS } from './data/questions.js'
 
 const TABS = [
-  { id: 'map', label: 'Exam map' },
-  { id: 'gates', label: 'Diagram: approvals' },
-  { id: 'retry', label: 'Diagram: double bookings' },
-  { id: 'quiz', label: 'Practice' },
+  { id: 'home', label: 'Start' },
+  { id: 'learn', label: '1 · Learn' },
+  { id: 'study', label: '2 · Study' },
+  { id: 'drill', label: '3 · Drill' },
   { id: 'facts', label: 'About the exam' },
 ]
+const STUDY = [['map', 'Exam map'], ['gates', 'Diagram: where a person must approve'], ['retry', 'Diagram: double bookings']]
+const DRILL = [['practice', 'Practice by area'], ['mock', 'Timed mock exam']]
 
 export default function App() {
-  const [tab, setTab] = useState('map')
-  const [progress, setProgress] = useState(() => load())
+  const [tab, setTab] = useState('home')
+  const [concept, setConcept] = useState(null)
+  const [study, setStudy] = useState('map')
+  const [drill, setDrill] = useState('practice')
+  const [openSkill, setOpenSkill] = useState(null)
   const [onlySkill, setOnlySkill] = useState(null)
+  const [progress, setProgress] = useState(() => load())
+  const [seen, setSeen] = useState(() => loadSeen())
   useEffect(() => save(progress), [progress])
+  useEffect(() => saveSeen(seen), [seen])
 
   const counts = summary(progress, QUESTIONS)
   const go = (id) => { setTab(id); window.scrollTo?.(0, 0) }
+  const openConcept = (id) => {
+    setConcept(id)
+    if (id) setSeen((s) => new Set(s).add(id))
+  }
+  const toSkill = (id) => { setOpenSkill(id); setStudy('map'); go('study') }
+  const toDiagram = (id) => { setStudy(id); go('study') }
 
   return (
     <>
       <header>
         <div className="brand">
-          <h1>Blueprint</h1>
+          <h1><button type="button" className="home-link" onClick={() => go('home')}>Blueprint</button></h1>
           <p>A visual study guide for the Claude Certified Architect – Professional exam, for people who don't write code.</p>
         </div>
-        <p className="counts" aria-label="Your progress">
-          <span className="dot solid" aria-hidden="true" /> {counts.solid} got it
-          <span className="dot shaky" aria-hidden="true" /> {counts.shaky} to revisit
-          <span className="dot new" aria-hidden="true" /> {counts.new} not tried
-        </p>
         <nav aria-label="Sections">
           {TABS.map((t) => (
             <button key={t.id} type="button" aria-current={tab === t.id ? 'page' : undefined} onClick={() => go(t.id)}>{t.label}</button>
@@ -43,19 +56,37 @@ export default function App() {
         </nav>
       </header>
       <main>
-        {tab === 'map' && <ExamMap progress={progress} onPractise={(id) => { setOnlySkill(id); go('quiz') }} onDiagram={go} />}
-        {tab === 'gates' && <GateDiagram />}
-        {tab === 'retry' && <RetryDiagram />}
-        {tab === 'quiz' && (
-          <Quiz key={onlySkill || 'all'} progress={progress} onlySkill={onlySkill}
-            onClearSkill={() => setOnlySkill(null)}
-            onAnswer={(id, ok) => setProgress((p) => record(p, id, ok))}
-            onDiagram={go} />
+        {tab === 'home' && <Home go={go} seen={seen} counts={counts} />}
+        {tab === 'learn' && <Learn open={concept} onOpen={openConcept} seen={seen} onSkill={toSkill} />}
+        {tab === 'study' && (
+          <>
+            <div className="subnav" role="group" aria-label="What to study">
+              {STUDY.map(([id, label]) => <button key={id} type="button" aria-pressed={study === id} onClick={() => setStudy(id)}>{label}</button>)}
+            </div>
+            {study === 'map' && <ExamMap key={openSkill || 'none'} initialOpen={openSkill} progress={progress} onPractise={(id) => { setOnlySkill(id); setDrill('practice'); go('drill') }} onDiagram={toDiagram} />}
+            {study === 'gates' && <GateDiagram />}
+            {study === 'retry' && <RetryDiagram />}
+          </>
+        )}
+        {tab === 'drill' && (
+          <>
+            <p className="kicker">Step 3 of 3</p>
+            <div className="subnav" role="group" aria-label="How to drill">
+              {DRILL.map(([id, label]) => <button key={id} type="button" aria-pressed={drill === id} onClick={() => setDrill(id)}>{label}</button>)}
+            </div>
+            {drill === 'practice' && (
+              <Quiz key={onlySkill || 'all'} progress={progress} onlySkill={onlySkill}
+                onClearSkill={() => setOnlySkill(null)}
+                onAnswer={(id, ok) => setProgress((p) => record(p, id, ok))}
+                onDiagram={toDiagram} />
+            )}
+            {drill === 'mock' && <MockExam onFinish={(rows) => setProgress((p) => rows.reduce((acc, [id, ok]) => record(acc, id, ok), p))} />}
+          </>
         )}
         {tab === 'facts' && <ExamFacts />}
       </main>
       <footer>
-        Unofficial study aid, not made or endorsed by Anthropic. Exam facts from the official exam guide, version 1.1 (7 December 2026). Your progress stays in this browser.
+        Unofficial study aid, not made or endorsed by Anthropic. Exam facts from the official exam guide, version 1.1 (7 December 2026); ideas checked against the Claude docs on 21 December 2026. Your progress stays in this browser.
       </footer>
     </>
   )

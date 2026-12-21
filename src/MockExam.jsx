@@ -1,0 +1,104 @@
+import { useEffect, useState } from 'react'
+import { QUESTIONS } from './data/questions.js'
+import { skillById } from './data/exam.js'
+import { arrange } from './arrange.js'
+import { buildMock, scoreMock, timeLimit, clock, SECONDS_PER_QUESTION } from './mock.js'
+
+export default function MockExam({ onFinish }) {
+  const [paper, setPaper] = useState(null)
+  const [picks, setPicks] = useState({})
+  const [at, setAt] = useState(0)
+  const [left, setLeft] = useState(0)
+  const [result, setResult] = useState(null)
+
+  useEffect(() => {
+    if (!paper || result) return undefined
+    const id = setInterval(() => setLeft((s) => s - 1), 1000)
+    return () => clearInterval(id)
+  }, [paper, result])
+
+  const finish = () => {
+    const r = scoreMock(paper, picks)
+    setResult(r)
+    // Only answered questions count towards progress; a blank is not a wrong answer.
+    onFinish(r.results.filter((x) => x.answered).map((x) => [x.id, x.ok]))
+  }
+  useEffect(() => { if (paper && !result && left <= 0) finish() }) // time is up
+
+  if (!paper) {
+    return (
+      <section className="mock-start">
+        <h3>Timed practice exam</h3>
+        <p>All {QUESTIONS.length} questions in a random order, at the real exam's pace: about {Math.round(SECONDS_PER_QUESTION / 6) / 10} minutes a question, so {Math.round(timeLimit(QUESTIONS.length) / 60)} minutes in all.
+          No answers are shown until you hand in, as on the day.</p>
+        <button type="button" onClick={() => { const p = buildMock(QUESTIONS); setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setAt(0) }}>Start the clock</button>
+      </section>
+    )
+  }
+
+  if (result) {
+    return (
+      <section className="mock-result" aria-live="polite">
+        <h3>You scored {result.correct} of {result.total} ({result.percent}%)</h3>
+        <p className="muted">The real exam reports a scaled score where 720 passes. That is not the same as 72% correct, so use this to find weak areas, not to predict a pass.</p>
+        <div className="bars">
+          {result.byDomain.map((d) => (
+            <div key={d.domain} className="bar-row">
+              <span className="bar-label">{d.domain}. {d.name}</span>
+              <span className="bar"><span style={{ width: `${(d.correct / d.total) * 100}%` }} className={d.correct === d.total ? 'full' : d.correct === 0 ? 'none' : ''} /></span>
+              <span className="bar-num">{d.correct}/{d.total}</span>
+            </div>
+          ))}
+        </div>
+        <h4>Review</h4>
+        <ol className="review">
+          {paper.map((q) => {
+            const r = result.results.find((x) => x.id === q.id)
+            const shown = arrange(q)
+            return (
+              <li key={q.id} className={r.ok ? 'ok' : 'miss'}>
+                <p><strong>{r.ok ? '✓' : r.answered ? '✗' : '—'}</strong> {q.stem}</p>
+                {!r.ok && <p className="muted">Right answer: {shown.options[shown.answer]}</p>}
+                {!r.ok && <p className="muted">{q.why}</p>}
+              </li>
+            )
+          })}
+        </ol>
+        <button type="button" onClick={() => { setPaper(null); setResult(null) }}>Try again</button>
+      </section>
+    )
+  }
+
+  const q = paper[at]
+  const shown = arrange(q)
+  return (
+    <section className="mock">
+      <div className="mock-bar">
+        <span>Question {at + 1} of {paper.length}</span>
+        <span className={left < 120 ? 'clock low' : 'clock'} aria-label={`Time left ${clock(left)}`}>⏱ {clock(left)}</span>
+        <span>{Object.keys(picks).length} answered</span>
+      </div>
+      <article className="question">
+        <p className="kicker">Domain {skillById[q.skill].domain}</p>
+        <p className="stem">{q.stem}</p>
+        <ol className="options" type="A">
+          {shown.options.map((o, i) => (
+            <li key={i}><button type="button" aria-pressed={picks[q.id] === i} className={picks[q.id] === i ? 'chosen' : ''} onClick={() => setPicks({ ...picks, [q.id]: i })}>{o}</button></li>
+          ))}
+        </ol>
+      </article>
+      <div className="actions">
+        <button type="button" className="secondary" disabled={at === 0} onClick={() => setAt(at - 1)}>Back</button>
+        {at < paper.length - 1
+          ? <button type="button" onClick={() => setAt(at + 1)}>Next</button>
+          : <button type="button" onClick={finish}>Hand in</button>}
+        {at < paper.length - 1 && <button type="button" className="secondary" onClick={finish}>Hand in now</button>}
+      </div>
+      <nav className="jump" aria-label="Jump to a question">
+        {paper.map((x, i) => (
+          <button key={x.id} type="button" aria-current={i === at ? 'true' : undefined} className={picks[x.id] !== undefined ? 'done' : ''} onClick={() => setAt(i)}>{i + 1}</button>
+        ))}
+      </nav>
+    </section>
+  )
+}
