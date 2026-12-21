@@ -3,9 +3,9 @@
 
 const C = {
   // Dark palette from terroir-study: gold lines, warm cream text, dark fills.
-  navy: '#C4A962', blue: '#7BA3B8', sky: '#1e2a30', pale: '#1f1c18', line: '#4A4540',
-  green: '#7BC47B', greenPale: '#1a2a1e', amber: '#D9A25B', amberPale: '#2a2418',
-  red: '#C47B7B', redPale: '#2a1f1f', ink: '#E8E4D9', muted: '#B8B0A0', white: '#1a1816',
+  navy: '#C4A962', blue: '#7BA3B8', sky: '#1e2a30', pale: '#181818', line: '#4A4A4A',
+  green: '#7BC47B', greenPale: '#1a2a1e', amber: '#D9A25B', amberPale: '#262014',
+  red: '#C47B7B', redPale: '#2a1f1f', ink: '#F2F2F2', muted: '#A3A3A3', white: '#141414',
 }
 
 function Frame({ title, children, h = 300 }) {

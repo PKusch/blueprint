@@ -1,22 +1,22 @@
 /* Dark theme, matching terroir-study: near-black ground, warm cream text,
    gold for what is chosen, Cormorant Garamond for headings. */
 :root {
-  --bg: #141212;
-  --panel: #1a1816;
-  --panel2: #1f1c18;
-  --deep: #101418;
-  --line: #2a2520;
-  --line2: #3a3530;
-  --ink: #E8E4D9;
-  --soft: #D5D0C4;
-  --muted: #B8B0A0;
-  --label: #a98d69;
+  --bg: #0a0a0a;
+  --panel: #141414;
+  --panel2: #161616;
+  --deep: #0f0f0f;
+  --line: #262626;
+  --line2: #3a3a3a;
+  --ink: #F2F2F2;
+  --soft: #D4D4D4;
+  --muted: #A3A3A3;
+  --label: #8F8F8F;
   --gold: #C4A962;
   --green: #7BC47B;
   --red: #C47B7B;
   --blue: #7BA3B8;
   --sky: #A8C4D4;
-  --new: #4A4540;
+  --new: #4A4A4A;
   --shaky: #C4A962;
   --solid: #7BC47B;
   --bad: #C47B7B;
@@ -183,7 +183,7 @@ button.link { background: none; border: 0; color: var(--gold); text-decoration: 
   width: 100%; min-height: 9.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem;
   text-align: left; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: .65rem; color: var(--ink);
 }
-.step button[aria-pressed='true'] { border-color: var(--gold); background: #24201a; }
+.step button[aria-pressed='true'] { border-color: var(--gold); background: #1f1d17; }
 .step .gate { font-size: 1.4rem; }
 .step .step-label { font-weight: 600; }
 .step .effect { font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; padding: .1rem .45rem; border-radius: 99px; border: 1px solid var(--line2); color: var(--muted); }
@@ -240,7 +240,7 @@ input[type='checkbox'], input[type='range'] { accent-color: var(--gold); }
 .options button.correct { border-color: var(--green); background: #1a2a1e; color: var(--ink); }
 .options button.wrong { border-color: var(--red); background: #2a1f1f; color: var(--ink); }
 .options button.dim { opacity: .45; }
-.options button.chosen { border-color: var(--gold); background: #24201a; color: var(--ink); }
+.options button.chosen { border-color: var(--gold); background: #1f1d17; color: var(--ink); }
 
 /* Facts */
 .facts { display: grid; gap: 0; max-width: 48rem; }
