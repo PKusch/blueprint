@@ -2,9 +2,10 @@
 // Each picture is a scene from ordinary work, labelled in plain words.
 
 const C = {
-  navy: '#16324f', blue: '#2f6fb3', sky: '#dbe9f7', pale: '#eef3f9', line: '#9fb3c8',
-  green: '#3f9b6a', greenPale: '#e3f2e9', amber: '#e0a43a', amberPale: '#fbefd6',
-  red: '#c0463b', redPale: '#f8e1de', ink: '#14202e', muted: '#55657a', white: '#fff',
+  // Dark palette from terroir-study: gold lines, warm cream text, dark fills.
+  navy: '#C4A962', blue: '#7BA3B8', sky: '#1e2a30', pale: '#1f1c18', line: '#4A4540',
+  green: '#7BC47B', greenPale: '#1a2a1e', amber: '#D9A25B', amberPale: '#2a2418',
+  red: '#C47B7B', redPale: '#2a1f1f', ink: '#E8E4D9', muted: '#B8B0A0', white: '#1a1816',
 }
 
 function Frame({ title, children, h = 300 }) {
@@ -16,7 +17,7 @@ function Frame({ title, children, h = 300 }) {
   )
 }
 const T = ({ x, y, children, size = 14, weight = 400, fill = C.ink, anchor = 'middle' }) => (
-  <text x={x} y={y} fontSize={size} fontWeight={weight} fill={fill} textAnchor={anchor} fontFamily="system-ui, sans-serif">{children}</text>
+  <text x={x} y={y} fontSize={size} fontWeight={weight} fill={fill} textAnchor={anchor} fontFamily="'Source Sans 3', system-ui, sans-serif">{children}</text>
 )
 const Box = ({ x, y, w, h, fill = C.white, stroke = C.line, r = 8, dash }) => (
   <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} stroke={stroke} strokeWidth="2" strokeDasharray={dash} />
@@ -215,7 +216,7 @@ function Mcp() {
       <Box x={40} y={110} w={140} h={70} fill={C.sky} stroke={C.navy} />
       <T x={110} y={150} size={16} weight={600}>Claude</T>
       <Box x={235} y={115} w={90} h={60} fill={C.navy} stroke={C.navy} />
-      <T x={280} y={150} size={15} weight={700} fill={C.white}>MCP</T>
+      <T x={280} y={150} size={15} weight={700} fill="#1a1a1a">MCP</T>
       <line x1={180} y1={145} x2={235} y2={145} stroke={C.navy} strokeWidth="4" />
       {servers.map((s, i) => (
         <g key={s}>

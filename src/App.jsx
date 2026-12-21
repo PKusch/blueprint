@@ -46,8 +46,8 @@ export default function App() {
     <>
       <header>
         <div className="brand">
-          <h1><button type="button" className="home-link" onClick={() => go('home')}>Blueprint</button></h1>
-          <p>A visual study guide for the Claude Certified Architect – Professional exam, for people who don't write code.</p>
+          <h1><button type="button" className="home-link" onClick={() => go('home')}>Blue<span className="accent">print</span></button></h1>
+          <p className="tagline">Claude Certified Architect – Professional · Visual study guide</p>
         </div>
         <nav aria-label="Sections">
           {TABS.map((t) => (

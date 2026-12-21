@@ -1,6 +1,7 @@
 import { CONCEPTS } from './data/concepts.js'
 import { QUESTIONS } from './data/questions.js'
 import { PICTURES } from './Pictures.jsx'
+import { SKILLS, DOMAINS } from './data/exam.js'
 
 export default function Home({ go, seen, counts }) {
   const Agents = PICTURES.agents
@@ -13,8 +14,17 @@ export default function Home({ go, seen, counts }) {
     <section aria-labelledby="home-title" className="home">
       <div className="hero">
         <div>
-          <h2 id="home-title">Understand the decisions, not the code.</h2>
-          <p className="lede">The Claude Certified Architect – Professional exam gives you a business situation and asks for the best decision. Blueprint takes you there in three steps.</p>
+          <h2 id="home-title">Understand the decisions, <span className="accent">not the code</span></h2>
+          <p className="lede">The Claude Certified Architect – Professional exam gives you a business situation and asks for the best decision. Blueprint takes you there in three steps, for people who don't write code.</p>
+          <div className="actions">
+            <button type="button" onClick={() => go('learn')}>Start with the ideas →</button>
+            <button type="button" className="secondary" onClick={() => go('drill')}>Try a question</button>
+          </div>
+          <div className="stats">
+            {[[CONCEPTS.length, 'ideas'], [DOMAINS.length, 'exam areas'], [SKILLS.length, 'skills'], [QUESTIONS.length, 'questions']].map(([n, label]) => (
+              <div key={label}><strong>{n}</strong><span>{label}</span></div>
+            ))}
+          </div>
         </div>
         <figure className="hero-picture" aria-hidden="true"><Agents /></figure>
       </div>
