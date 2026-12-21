@@ -32,16 +32,9 @@ Your progress stays in your browser. Nothing is sent anywhere.
 
 The model, its instructions, the context window, cost and caching, tools, agents, MCP, finding information, Skills, evaluations, guardrails, and where Claude runs. Each idea has its own picture, the idea in plain words, an everyday comparison, why an architect needs it, the trap the exam sets, and links to the exam skills that use it.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screens/learn.png" alt="Twelve idea cards, each with a small picture"></td>
-<td width="50%"><img src="docs/screens/idea.png" alt="The caching idea: three calls where the repeated start becomes cheap"></td>
-</tr>
-<tr>
-<td align="center"><sub>Twelve ideas, taken in order</sub></td>
-<td align="center"><sub>One idea: the picture, then why it matters</sub></td>
-</tr>
-</table>
+<p align="center"><img src="docs/screens/learn.png" alt="Twelve idea cards, each with a small picture" width="820"><br><sub>Twelve ideas, taken in order</sub></p>
+
+<p align="center"><img src="docs/screens/idea.png" alt="The caching idea: three calls where the repeated start becomes cheap" width="820"><br><sub>One idea: the picture, then why it matters</sub></p>
 
 ### 2 · Study the exam
 
@@ -50,37 +43,19 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 - **Where must a person say yes?** A six-step booking agent. Add and remove approvals until nothing dangerous is open and nobody waits for no reason.
 - **Why did the guest get booked twice?** A timeline of a slow booking. Try four fixes and see which one stops the double booking, and which only make it rarer.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screens/map.png" alt="The exam map: seven areas sized by their weight, with skills as questions"></td>
-<td width="50%"><img src="docs/screens/gates.png" alt="The approvals diagram: six steps of a booking agent"></td>
-</tr>
-<tr>
-<td align="center"><sub>The exam on one page</sub></td>
-<td align="center"><sub>Where must a person say yes?</sub></td>
-</tr>
-<tr>
-<td colspan="2"><img src="docs/screens/retry.png" alt="The double booking timeline with the idempotency key fix chosen"></td>
-</tr>
-<tr>
-<td colspan="2" align="center"><sub>Why did the guest get booked twice? Pick a fix and watch the timeline change</sub></td>
-</tr>
-</table>
+<p align="center"><img src="docs/screens/map.png" alt="The exam map: seven areas sized by their weight, with skills as questions" width="820"><br><sub>The exam on one page</sub></p>
+
+<p align="center"><img src="docs/screens/gates.png" alt="The approvals diagram: six steps of a booking agent" width="820"><br><sub>Where must a person say yes? Click a step to add or remove an approval</sub></p>
+
+<p align="center"><img src="docs/screens/retry.png" alt="The double booking timeline with the idempotency key fix chosen" width="820"><br><sub>Why did the guest get booked twice? Pick a fix and watch the timeline change</sub></p>
 
 ### 3 · Drill for the day
 
 21 practice questions, three for each area. Each one explains why the right answer wins and what is wrong with the others, and questions you miss come back first. The timed mock exam runs them all at the real exam's pace (120 minutes for 70 questions) with no answers until you hand in, then shows your score by area.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/screens/practice.png" alt="A practice question answered, with the right answer in green and the explanation"></td>
-<td width="50%"><img src="docs/screens/mock.png" alt="The timed mock exam with the clock running"></td>
-</tr>
-<tr>
-<td align="center"><sub>Every answer explained</sub></td>
-<td align="center"><sub>Timed mock exam at the real pace</sub></td>
-</tr>
-</table>
+<p align="center"><img src="docs/screens/practice.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
+
+<p align="center"><img src="docs/screens/mock.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam at the real pace</sub></p>
 
 ## Where the facts come from
 
