@@ -22,16 +22,18 @@ The Professional exam asks you to make the right call in a business situation: w
 
 | | Step | What you do there |
 |:-:|---|---|
-| **1** | **Learn the ideas** | 12 ideas behind every exam question, each drawn as a picture |
+| **1** | **Learn the ideas** | 12 ideas behind every exam question, each drawn as a picture, and a word list |
 | **2** | **Study the exam** | The whole exam on one page, plus two diagrams you can change |
 | **3** | **Drill for the day** | 39 practice questions and a timed mock exam |
 | | **About the exam** | Length, pass mark, price, retakes and the seven areas, from the official guide |
 
-Your progress stays in your browser. Nothing is sent anywhere.
+Your progress stays in your browser. Nothing is sent anywhere. Every page has its own address, so you can bookmark where you stopped.
 
 ### 1 · Learn the ideas
 
 The model, its instructions, the context window, cost and caching, tools, agents, MCP, finding information, Skills, evaluations, guardrails, and where Claude runs. Each idea has its own picture, the idea in plain words, an everyday comparison, why an architect needs it, the trap the exam sets, and links to the exam skills that use it.
+
+A word list explains 26 terms in plain English, from agent to zero data retention.
 
 <p align="center"><img src="docs/screens/learn-3.png" alt="Twelve idea cards, each with a small picture" width="820"><br><sub>Twelve ideas, taken in order</sub></p>
 
@@ -52,7 +54,7 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 ### 3 · Drill for the day
 
-39 practice questions, one for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, and questions you miss come back first. The timed mock exam runs all 39 at the real exam's pace (120 minutes for 70 questions, so 67 minutes here) with no answers until you hand in, then shows your score by area.
+39 practice questions, one for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it where there is one, and questions you miss come back first. The timed mock exam runs all 39 at the real exam's pace (120 minutes for 70 questions, so 67 minutes here) with no answers until you hand in, then shows your score by area and lets you practise what you got wrong.
 
 <p align="center"><img src="docs/screens/practice-3.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 

@@ -1,4 +1,4 @@
-// Words the exam uses, each in plain English. `idea` is the idea page that
+// Words you will meet while studying, each in plain English. `idea` is the idea page that
 // explains it further. Meanings follow the idea pages and the exam guide.
 export const WORDS = [
   { word: 'Agent', means: 'Claude working through a job step by step, choosing its next step from what it has just seen.', idea: 'agents' },
