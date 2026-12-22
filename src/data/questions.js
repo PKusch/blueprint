@@ -387,6 +387,42 @@ export const QUESTIONS = [
     why: 'The duty is to prove who approved what and when, and an audit log is that proof. Removing personal data and separating customers meet other duties. Zero data retention limits what is kept and does nothing to record approvals.',
   },
 
+  {
+    id: 'q-guardrail-refund', skill: 'guardrail',
+    stem: "A shop's assistant can pay refunds. Some people have talked it into refunding more than the order cost. Where does the check belong?",
+    options: [
+      "In the refund tool's code, which refuses any amount above what was paid.",
+      "In the instructions, with a firm line telling Claude never to refund more than was paid.",
+      "At the start of the chat, by blocking every message that contains the word refund.",
+      "In a review of refunds each month.",
+    ],
+    answer: 0,
+    why: "Put the check where the money moves, in code that cannot be talked round. Instructions guide Claude, and these people have already got past guidance. Blocking the word stops honest customers too. A monthly review finds the loss after it has happened.",
+  },
+  {
+    id: 'q-risk-outside', skill: 'risk',
+    stem: "A review of a company assistant lists four risks. Which one should be dealt with first?",
+    options: [
+      "It reads emails from outside and can send files, so a planted message could leak data.",
+      "Its monthly allowance could run out near the end of a busy month and pause it for a day.",
+      "Its only supplier could raise prices next year, which would add to the cost of running it.",
+      "It sometimes uses American spelling.",
+    ],
+    answer: 0,
+    why: "Rank risks by how much harm they could do and how open the way in is. Anyone can send an email, and leaked data cannot be taken back. Running out of allowance is a nuisance that can be planned for. A price rise gives time to react. Spelling harms nobody.",
+  },
+  {
+    id: 'q-bias-breaks', skill: 'bias',
+    stem: "An assistant that sorts job applications gives lower scores to people with career breaks. Its prompt says to favour \"a steady, unbroken work history\". What is the cause, and the fix?",
+    options: [
+      "The prompt's framing. Drop that line, score the skills needed, and test again by group.",
+      "The data. Collect many more applications, so that the scores even out over time.",
+      "The test. Stop comparing groups, since the gap only shows up when somebody measures it.",
+      "The model. Change to a larger one.",
+    ],
+    answer: 0,
+    why: "The prompt asks for the very thing that causes the gap. Take it out, score what the job needs, then measure the groups again to check. More data or a larger model would still follow the same line. Stopping the measurement hides the unfairness and leaves it in place.",
+  },
   // Domain 6
   {
     id: 'q-commitments-never', skill: 'commitments',
