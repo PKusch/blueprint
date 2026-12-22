@@ -4,7 +4,7 @@ import { skillById } from './data/exam.js'
 import { arrange } from './arrange.js'
 import { buildMock, scoreMock, timeLimit, clock, SECONDS_PER_QUESTION } from './mock.js'
 
-export default function MockExam({ onFinish }) {
+export default function MockExam({ onFinish, onPractise }) {
   const [paper, setPaper] = useState(null)
   const [picks, setPicks] = useState({})
   const [at, setAt] = useState(0)
@@ -50,6 +50,9 @@ export default function MockExam({ onFinish }) {
             </div>
           ))}
         </div>
+        {result.results.some((r) => r.answered && !r.ok) && (
+          <div className="actions"><button type="button" onClick={onPractise}>Practise the ones you got wrong</button></div>
+        )}
         <h4>Review</h4>
         <ol className="review">
           {paper.map((q) => {
