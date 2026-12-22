@@ -121,6 +121,45 @@ export const QUESTIONS = [
     why: 'The content is fine; only the format wanders. Examples of the wanted format, or a fixed output structure, target exactly that. A bigger model or more thinking costs more and does not aim at the problem. A vague plea to be careful changes little.',
   },
 
+  {
+    id: 'q-sysprompt-length', skill: 'sysprompt',
+    stem: "An assistant for bank staff sometimes answers in one line and sometimes in a full page. Its instructions say only: \"Help staff with questions about our products.\" What is the best first change?",
+    options: [
+      "Say who the readers are and what a good answer looks like, with one or two examples.",
+      "Add a rule for every type of question staff might ask, so that nothing is left to judgement.",
+      "Move to a more capable model, which will work out the right length of answer by itself.",
+      "Cut every answer off after 100 words.",
+    ],
+    answer: 0,
+    why: "The instructions never say who is reading or what a good answer looks like, so Claude has to guess each time. Filling that gap is the smallest fix. A rule for every case is hard to maintain and still misses the next new question. A better model would be guessing too. A hard cut-off can remove the part that mattered.",
+    source: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices',
+  },
+  {
+    id: 'q-tokens-tools', skill: 'tokens',
+    stem: "With every call, a support assistant sends 60 tool descriptions, a 40-page manual and the whole chat so far. Most questions need two tools and one page. It is over budget. What should be looked at first?",
+    options: [
+      "What each call carries, so that tools and pages the task does not need are left out.",
+      "How long customers' questions are, because shorter questions make each call much smaller.",
+      "How many customers use it, because fewer chats a day would bring the total back down.",
+      "A model with more room, so that everything fits.",
+    ],
+    answer: 0,
+    why: "The cost sits in what is sent every time, and most of that is not needed. Loading only the tools and pages a question calls for cuts it at the source. Customers' questions are a tiny part of the call. Turning customers away cuts value along with cost. More room lets you send more, which costs more.",
+    source: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool',
+  },
+  {
+    id: 'q-lifecycle-day', skill: 'lifecycle',
+    stem: "An agent works on one project for hours. Late in the day it forgets early decisions and its answers get worse, although its context window is not full yet. What helps most?",
+    options: [
+      "Summarise older work along the way, and keep key decisions in notes the agent can reread.",
+      "Nothing yet, because answers only get worse once the context window is completely full.",
+      "Send the whole history twice, so that the early decisions are more likely to be noticed.",
+      "Set the thinking effort to maximum for every step.",
+    ],
+    answer: 0,
+    why: "Claude's recall gets worse as the context window fills, well before it is full. Summarising old work (compaction) clears space, and notes kept outside the chat hold on to the decisions. Sending everything twice fills the window faster. Thinking harder about a crowded desk does not tidy it.",
+    source: 'https://platform.claude.com/docs/en/build-with-claude/context-windows',
+  },
   // Domain 3
   {
     id: 'q-reliability-hotel', skill: 'reliability', diagram: 'retry',
