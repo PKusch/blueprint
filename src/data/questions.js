@@ -46,6 +46,42 @@ export const QUESTIONS = [
     source: 'https://platform.claude.com/docs/en/manage-claude/data-residency',
   },
 
+  {
+    id: 'q-e2e-stock', skill: 'e2e',
+    stem: "A returns assistant works well in a trial with 50 customers a day. At launch it will serve 20,000 a day, and every request calls an old stock system that can only handle a few at once. What should the review flag first?",
+    options: [
+      "The stock system, because every request depends on it and it cannot take the new load.",
+      "The writing style, because far more customers will now be reading its replies each day.",
+      "The instructions, because longer ones would help Claude cope with a wider mix of customers.",
+      "The size of the trial, because 50 customers a day is too few.",
+    ],
+    answer: 0,
+    why: "Follow one request from start to finish and look for the part that gives way first when numbers grow. Here everything waits on a system that can only serve a few at a time. Style and instructions may need work, but they do not stop the service. A small trial is a reason to test the load, and the stock system is what that test would find.",
+  },
+  {
+    id: 'q-orchestrator-gap', skill: 'orchestrator',
+    stem: "A lead agent asks four helper agents to research one supplier each, then writes a comparison. One helper's search fails and it hands back an empty page. The report looks complete but leaves that supplier out. What is the best fix?",
+    options: [
+      "Have each helper report success or failure, and have the lead retry or state the gap.",
+      "Give every helper all four suppliers, so that at least one of them finds each answer.",
+      "Ask the lead for a longer report, so that anything missing is easier for readers to spot.",
+      "Use a more capable model for the helpers.",
+    ],
+    answer: 0,
+    why: "The weak point is the hand-over: a failure was passed on as if it were a result. When each helper says whether it worked, the lead can try again or say what is missing. Giving everyone all the work costs four times as much and can still hide a failure. A longer report or a better model does not make a failed search visible.",
+  },
+  {
+    id: 'q-value-hours', skill: 'value',
+    stem: "There is budget for one feature, and replies must stay under five seconds. Feature A saves staff 400 hours a month. Feature B is often asked for, but saves nothing anyone can measure. Feature C saves 500 hours, but replies would take nine seconds. Which one?",
+    options: [
+      "Feature A: the most measurable value that still keeps replies under five seconds.",
+      "Feature C: it saves the most hours, and the five-second limit can be discussed afterwards.",
+      "Feature B: people ask for it by name, which is the clearest sign of business value.",
+      "A smaller version of all three, so nobody is turned down.",
+    ],
+    answer: 0,
+    why: "First drop anything that breaks a fixed limit, which rules out C. Then compare what is left by value you can measure, which puts A ahead of B. Being asked for often is a reason to look into a feature, not proof of its value. Splitting the budget three ways ignores both the limit and the value.",
+  },
   // Domain 2
   {
     id: 'q-tier-faq', skill: 'tier',
