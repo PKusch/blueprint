@@ -45,7 +45,11 @@ export default function App() {
   // Keep the address in step with the page, and the page in step with the back button.
   const hash = toHash({ tab, learn, concept, study, openSkill, drill })
   useEffect(() => {
-    if (window.location.hash !== hash) window.history.pushState(null, '', hash || window.location.pathname + window.location.search)
+    const now = window.location.hash
+    if (now === hash) return
+    // Replace a mistyped address, so that the back button does not return to it.
+    const mistyped = toHash(fromHash(now)) !== now
+    window.history[mistyped ? 'replaceState' : 'pushState'](null, '', hash || window.location.pathname + window.location.search)
   }, [hash])
   const title = pageTitle({ tab, learn, concept, study, drill })
   useEffect(() => { document.title = title }, [title])
