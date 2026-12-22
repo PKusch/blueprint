@@ -90,7 +90,7 @@ export default function App() {
               <Quiz key={onlySkill || 'all'} progress={progress} onlySkill={onlySkill}
                 onClearSkill={() => setOnlySkill(null)}
                 onAnswer={(id, ok) => setProgress((p) => record(p, id, ok))}
-                onDiagram={toDiagram} />
+                onDiagram={toDiagram} onIdea={toIdea} />
             )}
             {drill === 'mock' && <MockExam onFinish={(rows) => setProgress((p) => rows.reduce((acc, [id, ok]) => record(acc, id, ok), p))} />}
           </>

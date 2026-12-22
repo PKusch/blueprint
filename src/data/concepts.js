@@ -164,4 +164,7 @@ export const CONCEPTS = [
   },
 ]
 
+// The first idea that explains a skill, or undefined if none does.
+export const ideaForSkill = (skillId) => CONCEPTS.find((c) => c.skills.includes(skillId))
+
 export const conceptById = Object.fromEntries(CONCEPTS.map((c) => [c.id, c]))

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
 import { QUESTIONS } from './data/questions.js'
 import { skillById, DOMAINS } from './data/exam.js'
+import { ideaForSkill } from './data/concepts.js'
 import { nextQuestions } from './progress.js'
 import { arrange } from './arrange.js'
 
-export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDiagram }) {
+export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDiagram, onIdea }) {
   const [domain, setDomain] = useState(0)
   const pool = useMemo(() => {
     let qs = QUESTIONS
@@ -20,6 +21,7 @@ export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDi
 
   if (!q) return <p>No questions here yet.</p>
   const skill = skillById[q.skill]
+  const idea = ideaForSkill(q.skill)
   const shown = arrange(q)
   const done = picked !== null
 
@@ -70,6 +72,7 @@ export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDi
             <p className="source">Skill: <em>{skill.name}</em>{q.source && <> · <a href={q.source} target="_blank" rel="noreferrer">Claude docs</a></>}</p>
             <div className="actions">
               <button type="button" onClick={next}>Next question</button>
+              {idea && <button type="button" className="secondary" onClick={() => onIdea(idea.id)}>Read the idea: {idea.title}</button>}
               {q.diagram && <button type="button" className="secondary" onClick={() => onDiagram(q.diagram)}>See it as a diagram</button>}
             </div>
           </div>

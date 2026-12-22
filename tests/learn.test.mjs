@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { CONCEPTS } from '../src/data/concepts.js'
+import { CONCEPTS, ideaForSkill } from '../src/data/concepts.js'
 import { skillById } from '../src/data/exam.js'
 import { QUESTIONS } from '../src/data/questions.js'
 import { timeLimit, scoreMock, buildMock, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
@@ -18,6 +18,11 @@ test('twelve ideas, each complete and pointing at real exam skills', () => {
     assert.ok(c.sources.length >= 1, c.id)
     for (const u of c.sources) assert.match(u, /^https:\/\//, c.id)
   }
+})
+
+test('a skill leads to an idea that lists it, or to none', () => {
+  assert.equal(ideaForSkill('cache').id, 'caching')
+  assert.equal(ideaForSkill('adr'), undefined)
 })
 
 test('every picture named by an idea exists', async () => {
