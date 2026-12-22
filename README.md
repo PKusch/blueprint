@@ -10,7 +10,7 @@ An unofficial, visual study guide for the Claude Certified Architect – Profess
 
 <br>
 
-<a href="https://pkusch.github.io/blueprint/"><img src="docs/screens/home.png" alt="Blueprint's start page: the three steps, Learn, Study and Drill" width="900"></a>
+<a href="https://pkusch.github.io/blueprint/"><img src="docs/screens/home-2.png" alt="Blueprint's start page: the three steps, Learn, Study and Drill" width="900"></a>
 
 </div>
 
@@ -33,7 +33,7 @@ Your progress stays in your browser. Nothing is sent anywhere.
 
 The model, its instructions, the context window, cost and caching, tools, agents, MCP, finding information, Skills, evaluations, guardrails, and where Claude runs. Each idea has its own picture, the idea in plain words, an everyday comparison, why an architect needs it, the trap the exam sets, and links to the exam skills that use it.
 
-<p align="center"><img src="docs/screens/learn-2.png" alt="Twelve idea cards, each with a small picture" width="820"><br><sub>Twelve ideas, taken in order</sub></p>
+<p align="center"><img src="docs/screens/learn-3.png" alt="Twelve idea cards, each with a small picture" width="820"><br><sub>Twelve ideas, taken in order</sub></p>
 
 <p align="center"><img src="docs/screens/idea-2.png" alt="The caching idea: three calls where the repeated start becomes cheap" width="820"><br><sub>One idea: the picture, then why it matters</sub></p>
 
@@ -46,7 +46,7 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 <p align="center"><img src="docs/screens/map-2.png" alt="The exam map: seven areas sized by their weight, with skills as questions" width="820"><br><sub>The exam on one page</sub></p>
 
-<p align="center"><img src="docs/screens/gates-2.png" alt="The approvals diagram: six steps of a booking agent" width="820"><br><sub>Where must a person say yes? Click a step to add or remove an approval</sub></p>
+<p align="center"><img src="docs/screens/gates-3.png" alt="The approvals diagram: six steps of a booking agent" width="820"><br><sub>Where must a person say yes? Click a step to add or remove an approval</sub></p>
 
 <p align="center"><img src="docs/screens/retry-2.png" alt="The double booking timeline with the idempotency key fix chosen" width="820"><br><sub>Why did the guest get booked twice? Pick a fix and watch the timeline change</sub></p>
 
@@ -54,9 +54,9 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 39 practice questions, one for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, and questions you miss come back first. The timed mock exam runs all 39 at the real exam's pace (120 minutes for 70 questions, so 67 minutes here) with no answers until you hand in, then shows your score by area.
 
-<p align="center"><img src="docs/screens/practice-2.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
+<p align="center"><img src="docs/screens/practice-3.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 
-<p align="center"><img src="docs/screens/mock-2.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam at the real pace</sub></p>
+<p align="center"><img src="docs/screens/mock-3.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam at the real pace</sub></p>
 
 ## Where the facts come from
 
