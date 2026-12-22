@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { toHash, fromHash, HOME } from '../src/address.js'
+import { toHash, fromHash, pageTitle, HOME } from '../src/address.js'
 import { CONCEPTS } from '../src/data/concepts.js'
 import { SKILLS } from '../src/data/exam.js'
 
@@ -15,4 +15,10 @@ test('an address that does not exist leads to the start page', () => {
   for (const h of ['#nope', '#learn/nope', '#study/constructor', '#drill/x', '#exam/x', '#learn/model/x', undefined]) {
     assert.deepEqual(fromHash(h), HOME, h)
   }
+})
+
+test('the browser tab names the page', () => {
+  assert.equal(pageTitle(fromHash('#learn/caching')), 'Tokens, cost and caching | Blueprint')
+  assert.equal(pageTitle(fromHash('#drill/mock')), 'Timed mock exam | Blueprint')
+  assert.match(pageTitle(HOME), /^Blueprint \|/)
 })

@@ -9,7 +9,7 @@ import Quiz from './Quiz.jsx'
 import MockExam from './MockExam.jsx'
 import ExamFacts from './ExamFacts.jsx'
 import { load, save, record, summary } from './progress.js'
-import { toHash, fromHash } from './address.js'
+import { toHash, fromHash, pageTitle } from './address.js'
 import { loadSeen, saveSeen } from './seen.js'
 import { QUESTIONS } from './data/questions.js'
 
@@ -47,6 +47,8 @@ export default function App() {
   useEffect(() => {
     if (window.location.hash !== hash) window.history.pushState(null, '', hash || window.location.pathname + window.location.search)
   }, [hash])
+  const title = pageTitle({ tab, learn, concept, study, drill })
+  useEffect(() => { document.title = title }, [title])
   useEffect(() => {
     const follow = () => {
       const to = fromHash(window.location.hash)

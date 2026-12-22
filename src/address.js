@@ -31,3 +31,16 @@ export function fromHash(hash) {
   if (page === 'exam' && !sub) return { tab: 'facts' }
   return HOME
 }
+
+const TITLES = { learn: 'Learn the ideas', study: 'Study the exam', drill: 'Practice', facts: 'About the exam' }
+const STUDY_TITLES = { gates: 'Where must a person say yes?', retry: 'Why did the guest get booked twice?' }
+
+// What the browser tab says.
+export function pageTitle({ tab, learn, concept, study, drill }) {
+  let name = TITLES[tab]
+  if (tab === 'learn' && learn === 'words') name = 'Word list'
+  else if (tab === 'learn' && concept) name = conceptById[concept].title
+  else if (tab === 'study' && STUDY_TITLES[study]) name = STUDY_TITLES[study]
+  else if (tab === 'drill' && drill === 'mock') name = 'Timed mock exam'
+  return name ? `${name} | Blueprint` : 'Blueprint | Claude Architect Professional study guide'
+}
