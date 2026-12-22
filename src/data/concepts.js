@@ -7,7 +7,7 @@ export const CONCEPTS = [
     id: 'model', title: 'Claude, the model', picture: 'model',
     oneLine: 'One family of AI models, in different sizes for different jobs.',
     plain: [
-      'Claude reads text (and images) and writes a reply. It comes as a family of models. At the time of writing the docs list Haiku 5.5 as the fastest, for high-volume work; Sonnet 5.5 as the balance of speed and intelligence; Opus 5.5 for long-running coding and knowledge work; and Fable 5.2 for the most demanding reasoning.',
+      'Claude reads text (and images) and writes a reply. It comes as a family of models. At the time of writing the docs list Haiku 5.5 as the fastest, for high-volume work; Sonnet 5.6 as the balance of speed and intelligence; Opus 5.6 for long-running coding and knowledge work; and Fable 5.2 for the most demanding reasoning.',
       'Choosing one is a trade between what it can do, how fast it answers and what it costs. The docs suggest setting a quality bar with tests first, then picking the model that clears it.',
     ],
     like: 'Hiring for a job: you do not send your most senior expert to answer every routine phone call, and you do not give the routine caller a board-level decision.',
