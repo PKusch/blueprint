@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Home from './Home.jsx'
 import Learn from './Learn.jsx'
+import WordList from './WordList.jsx'
 import ExamMap from './ExamMap.jsx'
 import GateDiagram from './GateDiagram.jsx'
 import RetryDiagram from './RetryDiagram.jsx'
@@ -18,12 +19,14 @@ const TABS = [
   { id: 'drill', label: '3 · Drill' },
   { id: 'facts', label: 'About the exam' },
 ]
+const LEARN = [['ideas', 'Twelve ideas'], ['words', 'Word list']]
 const STUDY = [['map', 'Exam map'], ['gates', 'Diagram: where a person must approve'], ['retry', 'Diagram: double bookings']]
 const DRILL = [['practice', 'Practice by area'], ['mock', 'Timed mock exam']]
 
 export default function App() {
   const [tab, setTab] = useState('home')
   const [concept, setConcept] = useState(null)
+  const [learn, setLearn] = useState('ideas')
   const [study, setStudy] = useState('map')
   const [drill, setDrill] = useState('practice')
   const [openSkill, setOpenSkill] = useState(null)
@@ -39,6 +42,7 @@ export default function App() {
     setConcept(id)
     if (id) setSeen((s) => new Set(s).add(id))
   }
+  const toIdea = (id) => { setLearn('ideas'); openConcept(id); go('learn') }
   const toSkill = (id) => { setOpenSkill(id); setStudy('map'); go('study') }
   const toDiagram = (id) => { setStudy(id); go('study') }
 
@@ -57,7 +61,15 @@ export default function App() {
       </header>
       <main>
         {tab === 'home' && <Home go={go} seen={seen} counts={counts} />}
-        {tab === 'learn' && <Learn open={concept} onOpen={openConcept} seen={seen} onSkill={toSkill} />}
+        {tab === 'learn' && (
+          <>
+            <div className="subnav" role="group" aria-label="What to learn">
+              {LEARN.map(([id, label]) => <button key={id} type="button" aria-pressed={learn === id} onClick={() => setLearn(id)}>{label}</button>)}
+            </div>
+            {learn === 'ideas' && <Learn open={concept} onOpen={openConcept} seen={seen} onSkill={toSkill} />}
+            {learn === 'words' && <WordList onIdea={toIdea} />}
+          </>
+        )}
         {tab === 'study' && (
           <>
             <div className="subnav" role="group" aria-label="What to study">

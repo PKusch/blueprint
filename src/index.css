@@ -248,6 +248,13 @@ input[type='checkbox'], input[type='range'] { accent-color: var(--gold); }
 .facts dt { color: var(--label); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding-top: .2rem; }
 .facts dd { margin: 0; color: var(--soft); }
 
+/* Word list */
+.words { max-width: 60rem; margin: 0; }
+.words div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.words dt { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--gold); line-height: 1.3; }
+.words dd { margin: 0; color: var(--soft); }
+.words .link { font-size: .85rem; margin-left: .3rem; }
+
 /* Mock exam */
 .mock, .mock-start, .mock-result { max-width: 48rem; }
 .mock-start { padding: 1.1rem 1.25rem; border-top: 3px solid var(--gold); }
@@ -276,7 +283,7 @@ input[type='checkbox'], input[type='range'] { accent-color: var(--gold); }
   .path { grid-template-columns: 1fr; }
   .bar-row { grid-template-columns: 1fr 3rem; }
   .bar-row .bar-label { grid-column: 1 / -1; }
-  .facts div { grid-template-columns: 1fr; gap: 0; }
+  .facts div, .words div { grid-template-columns: 1fr; gap: 0; }
   .domain { min-width: 100%; }
   nav button { min-width: 0; flex: 1 1 30%; font-size: .68rem; }
 }
