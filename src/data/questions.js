@@ -298,6 +298,57 @@ export const QUESTIONS = [
     why: 'The answer sounded right but was not backed by any source. Accuracy tests check answers to known questions; groundedness checks that what is said comes from the material. Speed and cost would not have caught it, and more of the same tests would have missed it the same way.',
   },
 
+  {
+    id: 'q-derive-claims', skill: 'derive',
+    stem: "An insurer wants to use a new prompt for sorting claims. Which test would best support the decision?",
+    options: [
+      "Past claims in their usual mix, with a pass mark set by what a wrong sort costs.",
+      "Unusual claims written by the project team, with a pass mark of 100 percent.",
+      "A public reasoning test, since a higher score there means better work on any task.",
+      "A demo for managers, who then vote on it.",
+    ],
+    answer: 0,
+    why: "A test should look like the real work and be judged by what the business stands to lose. Only unusual cases tell you little about an ordinary day, and 100 percent is a mark nothing passes. Public tests measure something else. A demo shows a few good moments, not how often it goes wrong.",
+    source: 'https://platform.claude.com/docs/en/test-and-evaluate/develop-tests',
+  },
+  {
+    id: 'q-rootcause-policy', skill: 'rootcause',
+    stem: "An assistant quoted last year's refund policy. The log shows that the search step returned only last year's document, and that Claude's answer matched it exactly. What was the cause?",
+    options: [
+      "The search step, which gave Claude an out-of-date document to work from.",
+      "A made-up answer, because the policy the customer was given was not correct.",
+      "The model, because a more capable one would have known the policy had changed.",
+      "The prompt, because it was too short.",
+    ],
+    answer: 0,
+    why: "Read the log in order and stop at the first step that went wrong. The search returned the wrong document, and Claude reported it faithfully. A made-up answer would not match the document. No model can know about a company's new policy unless it is given it. Nothing in the log points to the prompt.",
+  },
+  {
+    id: 'q-costopt-clock', skill: 'costopt',
+    stem: "A report tool's bill doubled in a month, with the same number of requests. Use of the cache fell from 90 percent to almost nothing after someone added the current time to the first line of the instructions. What should be done?",
+    options: [
+      "Move the time to the end of the request, so that the unchanged part can be reused.",
+      "Move to the cheapest model there is, which brings the bill down whatever the cause.",
+      "Limit how many reports each department may run, so that the bill cannot grow again.",
+      "Shorten the instructions to save money.",
+    ],
+    answer: 0,
+    why: "The cache can only reuse a start that stays exactly the same, and a clock on the first line changes it every time. Moving that one line brings the saving back with no loss of quality. A cheaper model may give worse reports, and limits cut useful work. Shorter instructions still would not be reused.",
+    source: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching',
+  },
+  {
+    id: 'q-migration-clause', skill: 'migration',
+    stem: "The model behind a contract tool will be retired in 60 days. On the team's own tests its replacement does better overall, but worse on one type of clause. What should happen next?",
+    options: [
+      "Adjust the prompt for that clause, run the same tests again, and switch before the date.",
+      "Stay on the current model, because a retired model keeps working for existing customers.",
+      "Switch today with no further work, because the replacement did better on the tests overall.",
+      "Wait for a newer model to be released.",
+    ],
+    answer: 0,
+    why: "Requests to a retired model fail, so staying put is not a choice. There is time to fix the one weak spot and prove it with the same tests. Switching today puts a known fault in front of users. Waiting for something newer uses up the time without making anything safer.",
+    source: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+  },
   // Domain 5
   {
     id: 'q-hitl-deposit', skill: 'hitl', diagram: 'gates',
