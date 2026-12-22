@@ -24,7 +24,7 @@ The Professional exam asks you to make the right call in a business situation: w
 |:-:|---|---|
 | **1** | **Learn the ideas** | 12 ideas behind every exam question, each drawn as a picture |
 | **2** | **Study the exam** | The whole exam on one page, plus two diagrams you can change |
-| **3** | **Drill for the day** | 21 practice questions and a timed mock exam |
+| **3** | **Drill for the day** | 39 practice questions and a timed mock exam |
 | | **About the exam** | Length, pass mark, price, retakes and the seven areas, from the official guide |
 
 Your progress stays in your browser. Nothing is sent anywhere.
@@ -52,7 +52,7 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 ### 3 · Drill for the day
 
-21 practice questions, three for each area. Each one explains why the right answer wins and what is wrong with the others, and questions you miss come back first. The timed mock exam runs all 21 at the real exam's pace (120 minutes for 70 questions, so 36 minutes here) with no answers until you hand in, then shows your score by area.
+39 practice questions, one for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, and questions you miss come back first. The timed mock exam runs all 39 at the real exam's pace (120 minutes for 70 questions, so 67 minutes here) with no answers until you hand in, then shows your score by area.
 
 <p align="center"><img src="docs/screens/practice-2.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 
@@ -69,7 +69,7 @@ Anthropic can change the exam without notice. Check the current guide before you
 ## How far to trust it
 
 - It is not made or endorsed by Anthropic.
-- It covers all 39 skills on the map, but only 21 of them have a practice question so far, and two have a diagram.
+- Each of the 39 skills has one practice question, and two have a diagram. One question is a start, not proof that you know the skill.
 - The guide expects experience building with Claude. Blueprint helps you understand the decisions; it does not replace doing the work.
 
 ## Run it yourself
@@ -81,7 +81,7 @@ npm install
 npm run dev
 ```
 
-`npm test` checks the exam data against the guide (seven weights adding to 100, 39 skills), every question's answer, that right answers are not given away by length or position, that every idea points at real exam skills and has a picture, the mock exam's timing and scoring, and the logic behind both diagrams.
+`npm test` checks the exam data against the guide (seven weights adding to 100, 39 skills), that every skill has a question, every question's answer, that right answers are not given away by length or position, that every idea points at real exam skills and has a picture, the mock exam's timing and scoring, and the logic behind both diagrams.
 
 ## Licence
 
