@@ -153,7 +153,7 @@ export const CONCEPTS = [
     id: 'deployment', title: 'Where Claude runs, and where data goes', picture: 'deployment',
     oneLine: 'Five ways to reach Claude, each with different features, hosting and data handling.',
     plain: [
-      'Claude is offered through the Claude API, Claude Platform on AWS (run by Anthropic, billed through AWS), Amazon Bedrock (run by AWS), Claude Models on Google Cloud and Microsoft Foundry. Features differ by platform: for example, the docs show Managed Agents is not on Foundry.',
+      'Claude is offered through the Claude API, Claude Platform on AWS (run by Anthropic, billed through AWS), Amazon Bedrock (run by AWS), Claude Models on Google Cloud (in two versions, one run by Anthropic and one by Google) and Microsoft Foundry. Features differ by platform: for example, the docs show Managed Agents is not on Foundry.',
       'Two data questions are separate. Residency is where processing happens and where data is stored. Retention is how long it is kept; zero data retention means prompts and replies are not stored after the response, with limited exceptions, and only some features qualify.',
     ],
     like: 'Choosing a bank branch versus where your money is kept versus how long the bank keeps your statements. Three different questions.',

@@ -338,7 +338,7 @@ function Guardrails() {
 
 // 12. Where Claude runs: five doors, two separate questions about data.
 function Deployment() {
-  const doors = [['Claude API', 'run by Anthropic'], ['Claude Platform', 'on AWS, run by', 'Anthropic'], ['Amazon', 'Bedrock', 'run by AWS'], ['Claude Models', 'on Google Cloud'], ['Microsoft', 'Foundry']]
+  const doors = [['Claude API', 'run by Anthropic'], ['Claude Platform', 'on AWS, run by', 'Anthropic'], ['Amazon', 'Bedrock', 'run by AWS'], ['Claude Models', 'on Google Cloud,', 'two versions'], ['Microsoft', 'Foundry']]
   return (
     <Frame title="Claude reached through five doors: the Claude API, Claude Platform on AWS, Amazon Bedrock, Claude Models on Google Cloud and Microsoft Foundry; where data is processed and how long it is kept are separate questions">
       {doors.map((lines, i) => (
