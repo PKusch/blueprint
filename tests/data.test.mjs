@@ -49,6 +49,11 @@ test('every domain has at least three practice questions', () => {
   }
 })
 
+test('every skill in the guide has at least one practice question', () => {
+  const covered = new Set(QUESTIONS.map((q) => q.skill))
+  assert.deepEqual(SKILLS.filter((s) => !covered.has(s.id)).map((s) => s.id), [])
+})
+
 test('the right answer is not given away by its length', () => {
   // A common flaw in quiz banks: the right answer is the longest (or the shortest).
   let longest = 0
