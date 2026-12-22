@@ -213,7 +213,7 @@ export const QUESTIONS = [
   },
   {
     id: 'q-binding-searches', skill: 'binding',
-    stem: "A help tool gives accurate answers but takes 12 seconds, and users give up after 5. Timing shows that 9 of the 12 seconds go on three separate searches, run one after another. Which single change fits best?",
+    stem: "A help tool gives accurate answers but takes 8 seconds, and users give up after 5. Timing shows that 6 of the 8 seconds go on three separate searches of about 2 seconds each, run one after another. Which single change fits best?",
     options: [
       "Run the three searches at the same time, since waiting for them is most of the delay.",
       "Move to a smaller, faster model, since the model is usually the slowest part of a system.",
@@ -221,7 +221,7 @@ export const QUESTIONS = [
       "Show users a moving picture while they wait.",
     ],
     answer: 0,
-    why: "Fix the part that takes the time. The searches take 9 seconds in a row and about 3 side by side, which brings the total to about 6 seconds without touching the answers; no other option gets as close without a loss. A faster model can only win back part of the other 3 seconds. Dropping searches is quick but risks the accuracy that already works.",
+    why: "Fix the part that takes the time. The searches take 6 seconds in a row and about 2 side by side, which brings the total to about 4 seconds without touching the answers. A faster model can only win back part of the other 2 seconds. Dropping searches is quick but risks the accuracy that already works.",
   },
   {
     id: 'q-monitoring-empty', skill: 'monitoring',
