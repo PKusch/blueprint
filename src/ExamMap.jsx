@@ -47,7 +47,7 @@ export default function ExamMap({ progress, onPractise, onDiagram, onIdea, initi
                     type="button"
                     className={`tile ${st}`}
                     aria-pressed={open === s.id}
-                    aria-label={`${s.name}. ${STATUS_WORDS[st]}.`}
+                    aria-label={`${s.question} ${STATUS_WORDS[st]}.`}
                     onClick={() => setOpen(open === s.id ? null : s.id)}
                   >
                     {s.question}
