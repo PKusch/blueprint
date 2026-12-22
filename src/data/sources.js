@@ -1,0 +1,20 @@
+// The title of each page the ideas are checked against, as shown on the page.
+export const SOURCE_NAMES = {
+  'https://platform.claude.com/docs/en/about-claude/models/choosing-a-model': 'Choosing the right model',
+  'https://platform.claude.com/docs/en/about-claude/pricing': 'Pricing',
+  'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview': 'Agent Skills',
+  'https://platform.claude.com/docs/en/agents-and-tools/mcp-connector': 'MCP connector',
+  'https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works': 'How tool use works',
+  'https://platform.claude.com/docs/en/build-with-claude/context-windows': 'Context windows',
+  'https://platform.claude.com/docs/en/build-with-claude/embeddings': 'Embeddings',
+  'https://platform.claude.com/docs/en/build-with-claude/prompt-caching': 'Prompt caching',
+  'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices': 'Prompting best practices',
+  'https://platform.claude.com/docs/en/build-with-claude/search-results': 'Search results',
+  'https://platform.claude.com/docs/en/manage-claude/api-and-data-retention': 'API and data retention',
+  'https://platform.claude.com/docs/en/manage-claude/data-residency': 'Data residency',
+  'https://platform.claude.com/docs/en/managed-agents/mcp-connector': 'MCP connector (Managed Agents)',
+  'https://platform.claude.com/docs/en/managed-agents/overview': 'Claude Managed Agents overview',
+  'https://platform.claude.com/docs/en/models/overview': 'Models overview',
+  'https://platform.claude.com/docs/en/test-and-evaluate/develop-tests': 'Define success criteria and build evaluations',
+  'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf': 'Official exam guide (PDF)',
+}
