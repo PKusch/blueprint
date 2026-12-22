@@ -198,6 +198,68 @@ export const QUESTIONS = [
     why: 'The collection is small, stable and fits, and questions are few, so giving Claude all of it avoids the main way search goes wrong: not finding the right passage. A search index earns its keep when the collection is too large to send. Searching the web brings in unvetted sources.',
   },
 
+  {
+    id: 'q-auth-app', skill: 'auth',
+    stem: "A phone app calls Claude directly, using the company's API key stored inside the app. What is the main problem, and the fix?",
+    options: [
+      "Anyone can pull the key out of the app. Keep it on a server that the app signs in to.",
+      "The key may expire and stop the app. Pick one that never expires and leave it where it is.",
+      "The app may be slow on older phones. Let it send its requests to Claude in smaller pieces.",
+      "The key is hard to track. Give it a clear name.",
+    ],
+    answer: 0,
+    why: "Anything shipped inside an app can be read by the people who have the app, so the key is as good as public. A server can hold the key and check who is asking. A key that never expires makes a leak worse. Speed and naming are real chores, but neither one closes the leak.",
+    source: 'https://platform.claude.com/docs/en/manage-claude/api-keys',
+  },
+  {
+    id: 'q-binding-searches', skill: 'binding',
+    stem: "A help tool gives accurate answers but takes 12 seconds, and users give up after 5. Timing shows that 9 of the 12 seconds go on three separate searches, run one after another. Which single change fits best?",
+    options: [
+      "Run the three searches at the same time, since waiting for them is most of the delay.",
+      "Move to a smaller, faster model, since the model is usually the slowest part of a system.",
+      "Drop two of the three searches, since looking up less will always bring the answer sooner.",
+      "Show users a moving picture while they wait.",
+    ],
+    answer: 0,
+    why: "Fix the part that takes the time. The searches take 9 seconds in a row and about 3 side by side, which brings the total to about 6 seconds without touching the answers; no other option gets as close without a loss. A faster model can only win back part of the other 3 seconds. Dropping searches is quick but risks the accuracy that already works.",
+  },
+  {
+    id: 'q-monitoring-empty', skill: 'monitoring',
+    stem: "A scheduling agent ran for three weeks with no error messages, while one of its tools handed back an empty calendar every time. The team found out from a complaint. What would have caught it?",
+    options: [
+      "A check on results, such as an alert when a tool keeps handing back nothing.",
+      "A count of errors, with an alert whenever the number rises above the usual level.",
+      "A weekly report of how many requests the agent handled and how long each one took.",
+      "More detail in each error message.",
+    ],
+    answer: 0,
+    why: "Nothing technically failed, so counting errors shows a quiet, healthy system. The fault was in what came back. Watching results as well as errors catches a tool that answers politely with nothing. Volume and speed would have looked normal, and there were no error messages to add detail to.",
+  },
+  {
+    id: 'q-connection-five', skill: 'connection',
+    stem: "Five AI assistants in one company all need the same customer database. Each team is about to write its own connection to it. What fits best?",
+    options: [
+      "One MCP server for the database, which all five assistants can connect to.",
+      "Five separate connections, so that one team's mistake can never affect the other four.",
+      "One agent that keeps a copy of the database and passes messages to the other assistants.",
+      "A nightly copy pasted into each prompt.",
+    ],
+    answer: 0,
+    why: "When several assistants need the same system, wrap it once and let them all use it. Access rules and fixes then live in one place. Five connections mean five sets of rules to keep right. A go-between agent adds delay and a second copy to protect. A nightly paste is out of date by morning and paid for on every call.",
+  },
+  {
+    id: 'q-progressive-200', skill: 'progressive',
+    stem: "An assistant has 200 tools, and all of them are described to Claude at the start of every request. It is costly, and Claude often picks the wrong one. What should change?",
+    options: [
+      "Let Claude search the tools and load the few it needs, keeping the most used ones ready.",
+      "Keep all 200 loaded, and add a line that tells Claude to choose its tools more carefully.",
+      "Move to a model with more room, so that all 200 descriptions fit with plenty to spare.",
+      "Cut each description to a single word.",
+    ],
+    answer: 0,
+    why: "The docs say Claude gets worse at picking the right tool once there are more than 30 to 50 to choose from, and every description is paid for. Searching for tools when they are needed fixes both. A reminder to be careful leaves the crowd in place. More room does not make choosing easier. One-word descriptions remove what Claude chooses by.",
+    source: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool',
+  },
   // Domain 4
   {
     id: 'q-judge-position', skill: 'judge',
