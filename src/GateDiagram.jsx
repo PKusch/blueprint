@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { STEPS, assess, BEST, MINUTES_PER_GATE } from './gates.js'
 
-const EFFECT_WORDS = { none: 'Changes nothing', reversible: 'Can be undone', irreversible: 'Cannot be undone', outbound: 'Sends a message out' }
+const EFFECT_WORDS = { none: 'Changes nothing', reversible: 'Can be undone', irreversible: 'Cannot be undone', outbound: 'Goes outside' }
 
 export default function GateDiagram() {
   const [gates, setGates] = useState(() => new Set(STEPS.map((s) => s.id)))
