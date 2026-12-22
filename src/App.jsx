@@ -9,6 +9,7 @@ import Quiz from './Quiz.jsx'
 import MockExam from './MockExam.jsx'
 import ExamFacts from './ExamFacts.jsx'
 import { load, save, record, summary } from './progress.js'
+import { toHash, fromHash } from './address.js'
 import { loadSeen, saveSeen } from './seen.js'
 import { QUESTIONS } from './data/questions.js'
 
@@ -24,24 +25,45 @@ const STUDY = [['map', 'Exam map'], ['gates', 'Diagram: where a person must appr
 const DRILL = [['practice', 'Practice by area'], ['mock', 'Timed mock exam']]
 
 export default function App() {
-  const [tab, setTab] = useState('home')
-  const [concept, setConcept] = useState(null)
-  const [learn, setLearn] = useState('ideas')
-  const [study, setStudy] = useState('map')
-  const [drill, setDrill] = useState('practice')
-  const [openSkill, setOpenSkill] = useState(null)
+  const [first] = useState(() => fromHash(window.location.hash))
+  const [tab, setTab] = useState(first.tab)
+  const [concept, setConcept] = useState(first.concept ?? null)
+  const [learn, setLearn] = useState(first.learn ?? 'ideas')
+  const [study, setStudy] = useState(first.study ?? 'map')
+  const [drill, setDrill] = useState(first.drill ?? 'practice')
+  const [openSkill, setOpenSkill] = useState(first.openSkill ?? null)
   const [onlySkill, setOnlySkill] = useState(null)
   const [progress, setProgress] = useState(() => load())
   const [seen, setSeen] = useState(() => loadSeen())
   useEffect(() => save(progress), [progress])
   useEffect(() => saveSeen(seen), [seen])
+  // An idea counts as read however it was reached: a click, a link or the back button.
+  useEffect(() => {
+    if (tab === 'learn' && learn === 'ideas' && concept) setSeen((s) => (s.has(concept) ? s : new Set(s).add(concept)))
+  }, [tab, learn, concept])
+
+  // Keep the address in step with the page, and the page in step with the back button.
+  const hash = toHash({ tab, learn, concept, study, openSkill, drill })
+  useEffect(() => {
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash || window.location.pathname + window.location.search)
+  }, [hash])
+  useEffect(() => {
+    const follow = () => {
+      const to = fromHash(window.location.hash)
+      setTab(to.tab)
+      if (to.learn) setLearn(to.learn)
+      if (to.concept !== undefined) setConcept(to.concept)
+      if (to.study) setStudy(to.study)
+      if (to.openSkill !== undefined) setOpenSkill(to.openSkill)
+      if (to.drill) setDrill(to.drill)
+    }
+    window.addEventListener('popstate', follow)
+    return () => window.removeEventListener('popstate', follow)
+  }, [])
 
   const counts = summary(progress, QUESTIONS)
   const go = (id) => { setTab(id); window.scrollTo?.(0, 0) }
-  const openConcept = (id) => {
-    setConcept(id)
-    if (id) setSeen((s) => new Set(s).add(id))
-  }
+  const openConcept = setConcept
   const toIdea = (id) => { setLearn('ideas'); openConcept(id); go('learn') }
   const toSkill = (id) => { setOpenSkill(id); setStudy('map'); go('study') }
   const toDiagram = (id) => { setStudy(id); go('study') }
