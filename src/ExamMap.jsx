@@ -1,3 +1,4 @@
+import { ideaForSkill } from './data/concepts.js'
 import { useEffect, useRef, useState } from 'react'
 import { DOMAINS, skillsIn, skillById } from './data/exam.js'
 import { QUESTIONS } from './data/questions.js'
@@ -7,9 +8,10 @@ const STATUS_WORDS = { new: 'Not tried yet', shaky: 'Needs another look', solid:
 
 // The whole exam on one screen: each domain is a block whose width is its share
 // of the exam, and each skill inside it is a tile coloured by how well it is known.
-export default function ExamMap({ progress, onPractise, onDiagram, initialOpen = null }) {
+export default function ExamMap({ progress, onPractise, onDiagram, onIdea, initialOpen = null }) {
   const [open, setOpen] = useState(initialOpen)
   const skill = open ? skillById[open] : null
+  const idea = open ? ideaForSkill(open) : null
   const card = useRef(null)
   // The card sits below the map; bring it into view when a skill is picked.
   useEffect(() => { if (open) card.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }) }, [open])
@@ -67,6 +69,7 @@ export default function ExamMap({ progress, onPractise, onDiagram, initialOpen =
             {QUESTIONS.some((q) => q.skill === skill.id) && (
               <button type="button" onClick={() => onPractise(skill.id)}>Practise this skill</button>
             )}
+            {idea && <button type="button" className="secondary" onClick={() => onIdea(idea.id)}>Read the idea: {idea.title}</button>}
             {QUESTIONS.filter((q) => q.skill === skill.id && q.diagram).slice(0, 1).map((q) => (
               <button key={q.id} type="button" className="secondary" onClick={() => onDiagram(q.diagram)}>See it as a diagram</button>
             ))}

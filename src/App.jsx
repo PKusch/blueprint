@@ -75,7 +75,7 @@ export default function App() {
             <div className="subnav" role="group" aria-label="What to study">
               {STUDY.map(([id, label]) => <button key={id} type="button" aria-pressed={study === id} onClick={() => setStudy(id)}>{label}</button>)}
             </div>
-            {study === 'map' && <ExamMap key={openSkill || 'none'} initialOpen={openSkill} progress={progress} onPractise={(id) => { setOnlySkill(id); setDrill('practice'); go('drill') }} onDiagram={toDiagram} />}
+            {study === 'map' && <ExamMap key={openSkill || 'none'} initialOpen={openSkill} progress={progress} onPractise={(id) => { setOnlySkill(id); setDrill('practice'); go('drill') }} onDiagram={toDiagram} onIdea={toIdea} />}
             {study === 'gates' && <GateDiagram />}
             {study === 'retry' && <RetryDiagram />}
           </>
