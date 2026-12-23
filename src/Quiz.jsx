@@ -7,7 +7,7 @@ import { arrange, keyToOption } from './arrange.js'
 
 const MISSED = -1 // a choice in the area list, next to the seven areas
 
-export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDiagram, onIdea, startMissed = false }) {
+export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDiagram, onIdea, startMissed = false, onClear }) {
   const [domain, setDomain] = useState(startMissed ? MISSED : 0)
   const missedNow = missed(progress, QUESTIONS).length
   const pool = useMemo(() => {
@@ -103,6 +103,20 @@ export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDi
           </div>
         )}
       </article>
+      <ClearAnswers count={Object.keys(progress.answers).length} onClear={onClear} />
     </section>
+  )
+}
+
+// Two clicks, so that nobody loses their progress by accident.
+function ClearAnswers({ count, onClear }) {
+  const [asking, setAsking] = useState(false)
+  if (!count) return null
+  if (!asking) return <p><button type="button" className="link" onClick={() => setAsking(true)}>Clear my answers and start again</button></p>
+  return (
+    <p role="alert">This removes your answers to {count} {count === 1 ? 'question' : 'questions'}. It cannot be undone.{' '}
+      <button type="button" className="link" onClick={onClear}>Yes, clear them</button>{' '}
+      <button type="button" className="link" onClick={() => setAsking(false)}>Keep them</button>
+    </p>
   )
 }

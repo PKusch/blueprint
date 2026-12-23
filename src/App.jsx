@@ -9,7 +9,7 @@ import OrderDiagram from './OrderDiagram.jsx'
 import Quiz from './Quiz.jsx'
 import MockExam from './MockExam.jsx'
 import ExamFacts from './ExamFacts.jsx'
-import { load, save, record, summary } from './progress.js'
+import { emptyProgress, load, save, record, summary } from './progress.js'
 import { toHash, fromHash, pageTitle } from './address.js'
 import { loadSeen, saveSeen } from './seen.js'
 import { QUESTIONS } from './data/questions.js'
@@ -31,6 +31,7 @@ export default function App() {
   const [concept, setConcept] = useState(first.concept ?? null)
   const [learn, setLearn] = useState(first.learn ?? 'ideas')
   const [study, setStudy] = useState(first.study ?? 'map')
+  const [round, setRound] = useState(0) // goes up when answers are cleared, for a fresh start
   const [startMissed, setStartMissed] = useState(false) // set by the mock exam's practise button
   const [drill, setDrill] = useState(first.drill ?? 'practice')
   const [openSkill, setOpenSkill] = useState(first.openSkill ?? null)
@@ -118,9 +119,10 @@ export default function App() {
               {DRILL.map(([id, label]) => <button key={id} type="button" aria-pressed={drill === id} onClick={() => { setStartMissed(false); setDrill(id) }}>{label}</button>)}
             </div>
             {drill === 'practice' && (
-              <Quiz key={onlySkill || 'all'} progress={progress} onlySkill={onlySkill} startMissed={startMissed}
+              <Quiz key={`${onlySkill || 'all'}-${round}`} progress={progress} onlySkill={onlySkill} startMissed={startMissed}
                 onClearSkill={() => setOnlySkill(null)}
                 onAnswer={(id, ok) => setProgress((p) => record(p, id, ok))}
+                onClear={() => { setProgress(emptyProgress()); setStartMissed(false); setRound(round + 1) }}
                 onDiagram={toDiagram} onIdea={toIdea} />
             )}
             {drill === 'mock' && <MockExam onIdea={toIdea} onPractise={() => { setOnlySkill(null); setStartMissed(true); setDrill('practice'); go('drill') }} onFinish={(rows) => setProgress((p) => rows.reduce((acc, [id, ok]) => record(acc, id, ok), p))} />}
