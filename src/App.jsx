@@ -20,7 +20,7 @@ const TABS = [
   { id: 'drill', label: '3 · Drill' },
   { id: 'facts', label: 'About the exam' },
 ]
-const LEARN = [['ideas', 'Twelve ideas'], ['words', 'Word list']]
+const LEARN = [['ideas', 'The ideas'], ['words', 'Word list']]
 const STUDY = [['map', 'Exam map'], ['gates', 'Diagram: where a person must approve'], ['retry', 'Diagram: double bookings']]
 const DRILL = [['practice', 'Practice by area'], ['mock', 'Timed mock exam']]
 

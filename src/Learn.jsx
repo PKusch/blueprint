@@ -13,7 +13,7 @@ export default function Learn({ open, onOpen, onSkill, seen }) {
       <section aria-labelledby="learn-title" ref={top}>
         <p className="kicker">Step 1 of 3</p>
         <h2 id="learn-title">Learn the ideas</h2>
-        <p className="lede">Twelve ideas sit under every question in the exam. Each one has a picture, the idea in plain words, and why an architect needs it. Take them in order: each builds on the one before.</p>
+        <p className="lede">{CONCEPTS.length} ideas sit under the questions in the exam. Each one has a picture, the idea in plain words, and why an architect needs it. Take them in order: each builds on the one before.</p>
         <ol className="concepts">
           {CONCEPTS.map((c, i) => {
             const Pic = PICTURES[c.picture]
@@ -41,7 +41,7 @@ export default function Learn({ open, onOpen, onSkill, seen }) {
   const next = CONCEPTS[i + 1]
   return (
     <article className="concept" aria-labelledby="concept-title" ref={top}>
-      <button type="button" className="link" onClick={() => onOpen(null)}>← All twelve ideas</button>
+      <button type="button" className="link" onClick={() => onOpen(null)}>← All {CONCEPTS.length} ideas</button>
       <p className="kicker">Idea {i + 1} of {CONCEPTS.length}</p>
       <h2 id="concept-title">{c.title}</h2>
       <p className="one-line">{c.oneLine}</p>

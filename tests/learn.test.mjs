@@ -8,9 +8,9 @@ import { SOURCE_NAMES } from '../src/data/sources.js'
 import { arrange } from '../src/arrange.js'
 import { loadSeen, saveSeen } from '../src/seen.js'
 
-test('twelve ideas, each complete and pointing at real exam skills', () => {
-  assert.equal(CONCEPTS.length, 12)
-  assert.equal(new Set(CONCEPTS.map((c) => c.id)).size, 12)
+test('every idea is complete and points at real exam skills', () => {
+  assert.ok(CONCEPTS.length >= 12)
+  assert.equal(new Set(CONCEPTS.map((c) => c.id)).size, CONCEPTS.length)
   for (const c of CONCEPTS) {
     for (const k of ['title', 'oneLine', 'like', 'why', 'watch']) assert.ok(c[k]?.length > 10, `${c.id}.${k}`)
     assert.ok(c.plain.length >= 2, c.id)
@@ -23,7 +23,7 @@ test('twelve ideas, each complete and pointing at real exam skills', () => {
 
 test('a skill leads to an idea that lists it, or to none', () => {
   assert.equal(ideaForSkill('cache').id, 'caching')
-  assert.equal(ideaForSkill('adr'), undefined)
+  assert.equal(ideaForSkill('no-such-skill'), undefined)
 })
 
 test('every source an idea cites has a name to show', () => {
