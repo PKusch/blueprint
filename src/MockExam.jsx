@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { QUESTIONS } from './data/questions.js'
 import { skillById } from './data/exam.js'
+import { ideaForSkill } from './data/concepts.js'
 import { arrange } from './arrange.js'
 import { buildMock, scoreMock, timeLimit, clock, SECONDS_PER_QUESTION } from './mock.js'
 
-export default function MockExam({ onFinish, onPractise }) {
+export default function MockExam({ onFinish, onPractise, onIdea }) {
   const [paper, setPaper] = useState(null)
   const [picks, setPicks] = useState({})
   const [at, setAt] = useState(0)
@@ -62,7 +63,7 @@ export default function MockExam({ onFinish, onPractise }) {
               <li key={q.id} className={r.ok ? 'ok' : 'miss'}>
                 <p><strong>{r.ok ? '✓' : r.answered ? '✗' : '—'}</strong> {q.stem}</p>
                 {!r.ok && <p className="muted">Right answer: {shown.options[shown.answer]}</p>}
-                {!r.ok && <p className="muted">{q.why}</p>}
+                {!r.ok && <p className="muted">{q.why} <button type="button" className="link" onClick={() => onIdea(ideaForSkill(q.skill).id)}>Read the idea: {ideaForSkill(q.skill).title}</button></p>}
               </li>
             )
           })}

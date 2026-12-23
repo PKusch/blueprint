@@ -123,7 +123,7 @@ export default function App() {
                 onAnswer={(id, ok) => setProgress((p) => record(p, id, ok))}
                 onDiagram={toDiagram} onIdea={toIdea} />
             )}
-            {drill === 'mock' && <MockExam onPractise={() => { setOnlySkill(null); setStartMissed(true); setDrill('practice'); go('drill') }} onFinish={(rows) => setProgress((p) => rows.reduce((acc, [id, ok]) => record(acc, id, ok), p))} />}
+            {drill === 'mock' && <MockExam onIdea={toIdea} onPractise={() => { setOnlySkill(null); setStartMissed(true); setDrill('practice'); go('drill') }} onFinish={(rows) => setProgress((p) => rows.reduce((acc, [id, ok]) => record(acc, id, ok), p))} />}
           </>
         )}
         {tab === 'facts' && <ExamFacts />}
