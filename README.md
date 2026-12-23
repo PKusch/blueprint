@@ -23,8 +23,8 @@ The Professional exam asks you to make the right call in a business situation: w
 | | Step | What you do there |
 |:-:|---|---|
 | **1** | **Learn the ideas** | 18 ideas behind the exam questions, each drawn as a picture, and a word list |
-| **2** | **Study the exam** | The whole exam on one page, plus two diagrams you can change |
-| **3** | **Drill for the day** | 39 practice questions and a timed mock exam |
+| **2** | **Study the exam** | The whole exam on one page, plus three diagrams you can change |
+| **3** | **Drill for the day** | 60 practice questions and a timed mock exam |
 | | **About the exam** | Length, pass mark, price, retakes and the seven areas, from the official guide |
 
 Your progress stays in your browser. Nothing is sent anywhere. Every page has its own address, so you can bookmark where you stopped.
@@ -41,10 +41,11 @@ A word list explains 32 terms in plain English, from agent to zero data retentio
 
 ### 2 · Study the exam
 
-All seven areas of the exam on one page, each as wide as its share of the marks, with the 39 skills inside as plain questions ("Where must a person say yes?"). Two diagrams you work rather than read:
+All seven areas of the exam on one page, each as wide as its share of the marks, with the 39 skills inside as plain questions ("Where must a person say yes?"). Three diagrams you work rather than read:
 
 - **Where must a person say yes?** A six-step booking agent. Add and remove approvals until nothing dangerous is open and nobody waits for no reason.
 - **Why did the guest get booked twice?** A timeline of a slow booking. Try four fixes and see which one stops the double booking, and which only make it rarer.
+- **What should go first?** The four parts of a request that is sent again and again. Move them until a repeat costs 11% of full price instead of 100%.
 
 <p align="center"><img src="docs/screens/map-2.png" alt="The exam map: seven areas sized by their weight, with skills as questions" width="820"><br><sub>The exam on one page</sub></p>
 
@@ -54,7 +55,7 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 ### 3 · Drill for the day
 
-39 practice questions, one for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it, and questions you miss come back first. The timed mock exam runs all 39 at the real exam's pace (120 minutes for 70 questions, so 67 minutes here) with no answers until you hand in, then shows your score by area and lets you practise what you got wrong.
+60 practice questions: at least one for every skill in the guide, and two for every skill in the three areas that carry the most marks. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it, and questions you miss come back first. You can practise only the ones you got wrong, answer from the keyboard, or clear your answers and start again. The timed mock exam runs all 60 at the real exam's pace (120 minutes for 70 questions, so 103 minutes here) with no answers until you hand in, then shows your score by area and lets you practise what you got wrong.
 
 <p align="center"><img src="docs/screens/practice-3.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 
@@ -71,7 +72,7 @@ Anthropic can change the exam without notice. Check the current guide before you
 ## How far to trust it
 
 - It is not made or endorsed by Anthropic.
-- Each of the 39 skills has one practice question, and two have a diagram. One question is a start, not proof that you know the skill.
+- Each of the 39 skills has one or two practice questions, and three diagrams cover a few of them. That is a start, not proof that you know the skill.
 - The guide expects experience building with Claude. Blueprint helps you understand the decisions; it does not replace doing the work.
 
 ## Run it yourself
