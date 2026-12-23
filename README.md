@@ -10,7 +10,7 @@ An unofficial, visual study guide for the Claude Certified Architect – Profess
 
 <br>
 
-<a href="https://pkusch.github.io/blueprint/"><img src="docs/screens/home-2.png" alt="Blueprint's start page: the three steps, Learn, Study and Drill" width="900"></a>
+<a href="https://pkusch.github.io/blueprint/"><img src="docs/screens/home-3.png" alt="Blueprint's start page: the three steps, Learn, Study and Drill" width="900"></a>
 
 </div>
 
@@ -35,9 +35,9 @@ Twelve explain how it works: the model, its instructions, the context window, co
 
 A word list explains 32 terms in plain English, from agent to zero data retention.
 
-<p align="center"><img src="docs/screens/learn-3.png" alt="Twelve idea cards, each with a small picture" width="820"><br><sub>Twelve ideas, taken in order</sub></p>
+<p align="center"><img src="docs/screens/learn-4.png" alt="Idea cards, each with a small picture" width="820"><br><sub>Eighteen ideas, in two parts</sub></p>
 
-<p align="center"><img src="docs/screens/idea-2.png" alt="The caching idea: three calls where the repeated start becomes cheap" width="820"><br><sub>One idea: the picture, then why it matters</sub></p>
+<p align="center"><img src="docs/screens/idea-3.png" alt="The caching idea: three calls where the repeated start becomes cheap" width="820"><br><sub>One idea: the picture, then why it matters</sub></p>
 
 ### 2 · Study the exam
 
