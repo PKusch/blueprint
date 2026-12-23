@@ -10,7 +10,7 @@ An unofficial, visual study guide for the Claude Certified Architect – Profess
 
 <br>
 
-<a href="https://pkusch.github.io/blueprint/"><img src="docs/screens/home-3.png" alt="Blueprint's start page: the three steps, Learn, Study and Drill" width="900"></a>
+<a href="https://pkusch.github.io/blueprint/"><img src="docs/screens/home-4.png" alt="Blueprint's start page: the three steps, Learn, Study and Drill" width="900"></a>
 
 </div>
 
@@ -47,19 +47,21 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 - **Why did the guest get booked twice?** A timeline of a slow booking. Try four fixes and see which one stops the double booking, and which only make it rarer.
 - **What should go first?** The four parts of a request that is sent again and again. Move them until a repeat costs 11% of full price instead of 100%.
 
-<p align="center"><img src="docs/screens/map-2.png" alt="The exam map: seven areas sized by their weight, with skills as questions" width="820"><br><sub>The exam on one page</sub></p>
+<p align="center"><img src="docs/screens/map-3.png" alt="The exam map: seven areas sized by their weight, with skills as questions" width="820"><br><sub>The exam on one page</sub></p>
 
-<p align="center"><img src="docs/screens/gates-3.png" alt="The approvals diagram: six steps of a booking agent" width="820"><br><sub>Where must a person say yes? Click a step to add or remove an approval</sub></p>
+<p align="center"><img src="docs/screens/gates-4.png" alt="The approvals diagram: six steps of a booking agent" width="820"><br><sub>Where must a person say yes? Click a step to add or remove an approval</sub></p>
 
-<p align="center"><img src="docs/screens/retry-2.png" alt="The double booking timeline with the idempotency key fix chosen" width="820"><br><sub>Why did the guest get booked twice? Pick a fix and watch the timeline change</sub></p>
+<p align="center"><img src="docs/screens/retry-3.png" alt="The double booking timeline with the idempotency key fix chosen" width="820"><br><sub>Why did the guest get booked twice? Pick a fix and watch the timeline change</sub></p>
+
+<p align="center"><img src="docs/screens/order-1.png" alt="The caching diagram: four parts of a request, with the policy manual reused and the rest at full price" width="820"><br><sub>What should go first? Move the parts and watch the price</sub></p>
 
 ### 3 · Drill for the day
 
 60 practice questions: at least one for every skill in the guide, and two for every skill in the three areas that carry the most marks. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it, and questions you miss come back first. You can practise only the ones you got wrong, answer from the keyboard, or clear your answers and start again. The timed mock exam runs all 60 at the real exam's pace (120 minutes for 70 questions, so 103 minutes here) with no answers until you hand in, then shows your score by area and lets you practise what you got wrong.
 
-<p align="center"><img src="docs/screens/practice-3.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
+<p align="center"><img src="docs/screens/practice-4.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 
-<p align="center"><img src="docs/screens/mock-3.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam at the real pace</sub></p>
+<p align="center"><img src="docs/screens/mock-4.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam at the real pace</sub></p>
 
 ## Where the facts come from
 
