@@ -248,6 +248,9 @@ input[type='checkbox'], input[type='range'] { accent-color: var(--gold); }
 .facts dt { color: var(--label); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding-top: .2rem; }
 .facts dd { margin: 0; color: var(--soft); }
 
+/* Idea list, in two parts */
+.part { margin: 1.8rem 0 1.4rem; }
+
 /* Word list */
 .words { max-width: 60rem; margin: 0; }
 .words div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); }

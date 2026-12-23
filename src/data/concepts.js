@@ -242,6 +242,13 @@ export const CONCEPTS = [
   },
 ]
 
+// The ideas in two parts, so that the list is not one long wall of cards.
+const SPLIT = CONCEPTS.findIndex((c) => c.id === 'design')
+export const PARTS = [
+  { title: 'How it works', ideas: CONCEPTS.slice(0, SPLIT) },
+  { title: 'Making the decision', ideas: CONCEPTS.slice(SPLIT) },
+]
+
 // The first idea that explains a skill, or undefined if none does.
 export const ideaForSkill = (skillId) => CONCEPTS.find((c) => c.skills.includes(skillId))
 

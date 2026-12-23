@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { CONCEPTS, ideaForSkill } from '../src/data/concepts.js'
+import { CONCEPTS, PARTS, ideaForSkill } from '../src/data/concepts.js'
 import { SKILLS, skillById } from '../src/data/exam.js'
 import { QUESTIONS } from '../src/data/questions.js'
 import { timeLimit, scoreMock, buildMock, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
@@ -28,6 +28,11 @@ test('a skill leads to an idea that lists it, or to none', () => {
 
 test('every skill in the exam guide has an idea behind it', () => {
   assert.deepEqual(SKILLS.filter((s) => !ideaForSkill(s.id)).map((s) => s.id), [])
+})
+
+test('the two parts hold every idea once, in order', () => {
+  assert.deepEqual(PARTS.flatMap((p) => p.ideas), CONCEPTS)
+  for (const p of PARTS) assert.ok(p.ideas.length >= 6, p.title)
 })
 
 test('every source an idea cites has a name to show', () => {

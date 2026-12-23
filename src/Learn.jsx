@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { CONCEPTS, conceptById } from './data/concepts.js'
+import { CONCEPTS, PARTS, conceptById } from './data/concepts.js'
 import { SOURCE_NAMES } from './data/sources.js'
 import { skillById } from './data/exam.js'
 import { PICTURES } from './Pictures.jsx'
@@ -14,22 +14,27 @@ export default function Learn({ open, onOpen, onSkill, seen }) {
         <p className="kicker">Step 1 of 3</p>
         <h2 id="learn-title">Learn the ideas</h2>
         <p className="lede">{CONCEPTS.length} ideas sit under the questions in the exam. Each one has a picture, the idea in plain words, and why an architect needs it. Take them in order: each builds on the one before.</p>
-        <ol className="concepts">
-          {CONCEPTS.map((c, i) => {
-            const Pic = PICTURES[c.picture]
-            return (
-              <li key={c.id}>
-                <button type="button" onClick={() => onOpen(c.id)} className={seen.has(c.id) ? 'seen' : ''}>
-                  <span className="thumb" aria-hidden="true"><Pic /></span>
-                  <span className="num">{i + 1}</span>
-                  <strong>{c.title}</strong>
-                  <span>{c.oneLine}</span>
-                  {seen.has(c.id) && <span className="tick">Read ✓</span>}
-                </button>
-              </li>
-            )
-          })}
-        </ol>
+        {PARTS.map((part) => (
+          <div key={part.title}>
+            <h3 className="part">{part.title}</h3>
+            <ol className="concepts" start={CONCEPTS.indexOf(part.ideas[0]) + 1}>
+              {part.ideas.map((c) => {
+                const Pic = PICTURES[c.picture]
+                return (
+                  <li key={c.id}>
+                    <button type="button" onClick={() => onOpen(c.id)} className={seen.has(c.id) ? 'seen' : ''}>
+                      <span className="thumb" aria-hidden="true"><Pic /></span>
+                      <span className="num">{CONCEPTS.indexOf(c) + 1}</span>
+                      <strong>{c.title}</strong>
+                      <span>{c.oneLine}</span>
+                      {seen.has(c.id) && <span className="tick">Read ✓</span>}
+                    </button>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
+        ))}
       </section>
     )
   }
