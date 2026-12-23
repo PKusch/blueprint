@@ -1,6 +1,6 @@
 // The key ideas behind the exam, in the order they build on each other.
 // Facts are checked against the Claude docs pages listed in `sources`
-// (read 21 December 2026). `skills` are the exam guide skills that use the idea.
+// (read 21 December 2026, or on the date in `checked`). `skills` are the exam guide skills that use the idea.
 
 export const CONCEPTS = [
   {

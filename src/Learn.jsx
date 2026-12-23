@@ -67,7 +67,7 @@ export default function Learn({ open, onOpen, onSkill, seen }) {
           ))}
         </div>
       </section>
-      <p className="source">Checked against: {c.sources.map((u, k) => <span key={u}>{k > 0 && ', '}<a href={u} target="_blank" rel="noreferrer">{SOURCE_NAMES[u]}</a></span>)} (21 December 2026).</p>
+      <p className="source">Checked against: {c.sources.map((u, k) => <span key={u}>{k > 0 && ', '}<a href={u} target="_blank" rel="noreferrer">{SOURCE_NAMES[u]}</a></span>)} ({c.checked ?? '21 December 2026'}).</p>
       <div className="actions pager">
         {prev ? <button type="button" className="secondary" onClick={() => onOpen(prev.id)}>← {prev.title}</button> : <span />}
         {next ? <button type="button" onClick={() => onOpen(next.id)}>Next: {next.title} →</button> : <button type="button" onClick={() => onSkill(null)}>Go to step 2: study the exam →</button>}
