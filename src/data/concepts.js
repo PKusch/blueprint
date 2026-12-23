@@ -188,6 +188,19 @@ export const CONCEPTS = [
     skills: ['value', 'costopt', 'tier'],
     sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
   },
+  {
+    id: 'cause', title: 'Finding the cause of a wrong answer', picture: 'cause', checked: '23 December 2026',
+    oneLine: 'Read the log step by step and stop at the first step that went wrong.',
+    plain: [
+      'When an answer is wrong, the cause can be the instructions, the search, a tool, a helper agent, the choice of model, or an answer that Claude made up. Each has a different fix.',
+      'A log (or a trace, which follows one request through every step) shows what went into each step and what came out. Work through it in order. The first step with good input and bad output is where to look.',
+    ],
+    like: 'A parcel that arrives broken. You do not blame the person at the door; you check each handover until you find where it was last in one piece.',
+    why: 'The exam shows you a short log and asks which part failed. If Claude answered exactly what the document said, and the document was out of date, the search is at fault and not Claude.',
+    watch: 'Rewriting the prompt is the tempting fix for everything. It only helps when the prompt was the cause.',
+    skills: ['rootcause', 'monitoring', 'retrieval'],
+    sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
+  },
 ]
 
 // The first idea that explains a skill, or undefined if none does.

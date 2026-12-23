@@ -410,9 +410,36 @@ function Value() {
   )
 }
 
+// 15. Finding the cause: a trace, with the first wrong step marked.
+function Cause() {
+  const steps = [['Question', 'clear', true], ['Search', 'old document', false], ['Claude', 'copied it exactly', true], ['Answer', 'out of date', false]]
+  return (
+    <Frame title="A log of four steps. The question was clear, the search found an old document, Claude copied it exactly and the answer was out of date. The search is the first step that went wrong">
+      <Heads />
+      {steps.map(([a, b, ok], i) => {
+        const x = 20 + i * 156
+        const first = i === 1
+        return (
+          <g key={a}>
+            <Box x={x} y={90} w={132} h={80} fill={ok ? C.white : C.redPale} stroke={first ? C.red : C.line} />
+            <T x={x + 66} y={124} size={15} weight={600}>{a}</T>
+            <T x={x + 66} y={148} size={12} fill={ok ? C.muted : C.red}>{b}</T>
+            {i < 3 && <Arrow x1={x + 134} y1={130} x2={x + 154} y2={130} color={C.muted} />}
+          </g>
+        )
+      })}
+      <T x={242} y={48} size={13} fill={C.red} weight={600}>The first wrong step: fix this</T>
+      <Arrow x1={242} y1={56} x2={242} y2={86} color={C.red} />
+      <T x={554} y={196} size={12} fill={C.muted}>Where people noticed</T>
+      <T x={320} y={250} size={14} fill={C.muted}>Read from the left. Stop where good input turns into bad output.</T>
+    </Frame>
+  )
+}
+
 export const PICTURES = {
   model: Model, context: Context, caching: Caching, prompts: Prompts, tools: Tools, agents: Agents,
   mcp: Mcp, retrieval: Retrieval, skills: Skills, evals: Evals, guardrails: Guardrails, deployment: Deployment,
   design: Design,
   value: Value,
+  cause: Cause,
 }
