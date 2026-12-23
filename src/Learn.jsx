@@ -6,7 +6,13 @@ import { PICTURES } from './Pictures.jsx'
 
 export default function Learn({ open, onOpen, onSkill, seen }) {
   const top = useRef(null)
-  useEffect(() => { top.current?.scrollIntoView?.({ block: 'start' }) }, [open])
+  const shown = useRef(open)
+  // Go to the top when another idea opens, but leave the menu in view on arrival.
+  useEffect(() => {
+    if (shown.current === open) return
+    shown.current = open
+    top.current?.scrollIntoView?.({ block: 'start' })
+  }, [open])
 
   if (!open) {
     return (
