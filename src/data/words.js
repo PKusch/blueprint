@@ -1,6 +1,7 @@
 // Words you will meet while studying, each in plain English. `idea` is the idea page that
 // explains it further. Meanings follow the idea pages and the exam guide.
 export const WORDS = [
+  { word: 'ADR', means: 'Architecture decision record: what was chosen, what was given up, and what could still go wrong.', idea: 'paper' },
   { word: 'Agent', means: 'Claude working through a job step by step, choosing its next step from what it has just seen.', idea: 'agents' },
   { word: 'API', means: 'The way one computer system asks another to do something.', idea: 'tools' },
   { word: 'API key', means: 'A secret code that proves which account is calling. Anyone who has it can use it.', idea: 'tools' },
@@ -13,18 +14,23 @@ export const WORDS = [
   { word: 'Few-shot examples', means: 'A few sample answers put in the instructions to show Claude what you want.', idea: 'prompts' },
   { word: 'Guardrail', means: 'A control on what Claude may see or do, or on what needs a person to approve it.', idea: 'guardrails' },
   { word: 'Hallucination', means: 'An answer that sounds right but is made up.', idea: 'evals' },
+  { word: 'Hook', means: 'A small check that always runs at a set moment while Claude Code works.', idea: 'team' },
   { word: 'Human in the loop', means: 'A person must say yes before a step goes ahead.', idea: 'guardrails' },
   { word: 'Idempotency key', means: 'A label on a request, so that sending it twice does the job only once.', idea: 'tools' },
   { word: 'Latency', means: 'How long you wait for an answer.', idea: 'model' },
   { word: 'Least privilege', means: 'Giving only the access a job needs, and nothing more.', idea: 'tools' },
   { word: 'MCP', means: 'Model Context Protocol: a shared way to connect Claude to outside systems.', idea: 'mcp' },
   { word: 'Orchestrator', means: 'The lead agent, which splits a job up and puts the results back together.', idea: 'agents' },
+  { word: 'Plugin', means: 'A bundle that lets other teams install a Claude Code setup that already works.', idea: 'team' },
   { word: 'Prompt injection', means: 'Instructions hidden in a web page, email or file to trick Claude into following them.', idea: 'guardrails' },
   { word: 'RAG', means: 'Retrieval-augmented generation: finding the right passages first, then answering from them.', idea: 'retrieval' },
+  { word: 'Runbook', means: 'Step-by-step instructions for the people running a system when something goes wrong.', idea: 'paper' },
   { word: 'Skill', means: 'A folder of instructions that Claude opens only when a task needs it.', idea: 'skills' },
+  { word: 'SLA', means: 'Service-level agreement: a written promise about how well a service will work.', idea: 'paper' },
   { word: 'Subagent', means: 'A helper agent that does one piece of a bigger job.', idea: 'agents' },
   { word: 'System prompt', means: "Claude's standing instructions, given before the conversation starts.", idea: 'prompts' },
   { word: 'Token', means: 'A piece of a word. Claude is paid for by the token, both in and out.', idea: 'caching' },
   { word: 'Tool', means: 'Something Claude can ask to have done, such as looking up a booking.', idea: 'tools' },
+  { word: 'Trace', means: 'A record that follows one request through every step, so you can see where it went wrong.', idea: 'cause' },
   { word: 'Zero data retention', means: 'Prompts and replies are not stored after the answer, with a few exceptions.', idea: 'deployment' },
 ]
