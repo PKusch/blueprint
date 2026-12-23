@@ -6,7 +6,7 @@ import { SKILLS } from '../src/data/exam.js'
 
 test('every page address leads back to the same page', () => {
   const all = ['#learn', '#learn/words', ...CONCEPTS.map((c) => `#learn/${c.id}`),
-    '#study', '#study/gates', '#study/retry', ...SKILLS.map((s) => `#study/${s.id}`),
+    '#study', '#study/gates', '#study/retry', '#study/order', ...SKILLS.map((s) => `#study/${s.id}`),
     '#drill', '#drill/mock', '#exam', '']
   for (const h of all) assert.equal(toHash(fromHash(h)), h)
 })

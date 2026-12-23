@@ -4,6 +4,7 @@ import { conceptById } from './data/concepts.js'
 import { skillById } from './data/exam.js'
 
 export const HOME = { tab: 'home' }
+const STUDY_TITLES = { gates: 'Where must a person say yes?', retry: 'Why did the guest get booked twice?', order: 'What should go first?' }
 const has = (obj, key) => Object.hasOwn(obj, key)
 
 export function toHash({ tab, learn, concept, study, openSkill, drill }) {
@@ -23,7 +24,7 @@ export function fromHash(hash) {
     if (has(conceptById, sub)) return { tab: 'learn', learn: 'ideas', concept: sub }
   }
   if (page === 'study') {
-    if (sub === 'gates' || sub === 'retry') return { tab: 'study', study: sub }
+    if (has(STUDY_TITLES, sub)) return { tab: 'study', study: sub }
     if (!sub) return { tab: 'study', study: 'map', openSkill: null }
     if (has(skillById, sub)) return { tab: 'study', study: 'map', openSkill: sub }
   }
@@ -33,7 +34,6 @@ export function fromHash(hash) {
 }
 
 const TITLES = { learn: 'Learn the ideas', study: 'Study the exam', drill: 'Practice', facts: 'About the exam' }
-const STUDY_TITLES = { gates: 'Where must a person say yes?', retry: 'Why did the guest get booked twice?' }
 
 // What the browser tab says.
 export function pageTitle({ tab, learn, concept, study, drill }) {

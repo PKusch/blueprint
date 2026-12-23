@@ -248,6 +248,20 @@ input[type='checkbox'], input[type='range'] { accent-color: var(--gold); }
 .facts dt { color: var(--label); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding-top: .2rem; }
 .facts dd { margin: 0; color: var(--soft); }
 
+/* Caching diagram: the parts of a request, in order */
+.request { list-style: none; margin: 1.4rem 0; padding: 0; display: grid; gap: .5rem; }
+.request li { display: grid; grid-template-columns: 1fr 8rem 14rem auto; gap: 1rem; align-items: center; padding: .7rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 8px; }
+.request li.reused { border-left-color: var(--green); }
+.part-name strong { display: block; }
+.part-name, .part-size { color: var(--soft); }
+.part-price { color: var(--red); }
+.reused .part-price { color: var(--green); }
+.part-moves { display: flex; gap: .4rem; }
+.part-moves button { width: 2.4rem; height: 2.4rem; background: transparent; color: var(--ink); border: 1px solid var(--line2); border-radius: 6px; font-size: 1.1rem; cursor: pointer; }
+.part-moves button:hover:enabled { border-color: var(--gold); color: var(--gold); }
+.part-moves button:disabled { opacity: .3; cursor: default; }
+@media (max-width: 640px) { .request li { grid-template-columns: 1fr auto; gap: .2rem 1rem; } .part-moves { grid-column: 2; grid-row: 1 / span 3; } .part-size, .part-price { grid-column: 1; } }
+
 /* Idea list, in two parts */
 .part { margin: 1.8rem 0 1.4rem; }
 

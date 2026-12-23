@@ -5,6 +5,7 @@ import WordList from './WordList.jsx'
 import ExamMap from './ExamMap.jsx'
 import GateDiagram from './GateDiagram.jsx'
 import RetryDiagram from './RetryDiagram.jsx'
+import OrderDiagram from './OrderDiagram.jsx'
 import Quiz from './Quiz.jsx'
 import MockExam from './MockExam.jsx'
 import ExamFacts from './ExamFacts.jsx'
@@ -21,7 +22,7 @@ const TABS = [
   { id: 'facts', label: 'About the exam' },
 ]
 const LEARN = [['ideas', 'The ideas'], ['words', 'Word list']]
-const STUDY = [['map', 'Exam map'], ['gates', 'Diagram: where a person must approve'], ['retry', 'Diagram: double bookings']]
+const STUDY = [['map', 'Exam map'], ['gates', 'Diagram: where a person must approve'], ['retry', 'Diagram: double bookings'], ['order', 'Diagram: what goes first']]
 const DRILL = [['practice', 'Practice by area'], ['mock', 'Timed mock exam']]
 
 export default function App() {
@@ -106,6 +107,7 @@ export default function App() {
             {study === 'map' && <ExamMap key={openSkill || 'none'} initialOpen={openSkill} progress={progress} onPractise={(id) => { setOnlySkill(id); setDrill('practice'); go('drill') }} onDiagram={toDiagram} onIdea={toIdea} />}
             {study === 'gates' && <GateDiagram />}
             {study === 'retry' && <RetryDiagram />}
+            {study === 'order' && <OrderDiagram />}
           </>
         )}
         {tab === 'drill' && (
