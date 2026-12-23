@@ -227,6 +227,19 @@ export const CONCEPTS = [
     skills: ['commitments', 'adr', 'handoff'],
     sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf', 'https://platform.claude.com/docs/en/about-claude/model-deprecations'],
   },
+  {
+    id: 'team', title: 'Claude Code for a whole team', picture: 'team', checked: '23 December 2026',
+    oneLine: 'Set the limits in settings, share what works, and keep a person responsible for the code.',
+    plain: [
+      'Claude Code is the version of Claude that works on software. Its permission rules say what it may do, what it must ask about and what is blocked. The docs say these rules are enforced by Claude Code, not by the model. Hooks are small checks that always run at set moments.',
+      'Settings can be personal, shared with a project, or set by the company, which the docs suggest for security rules. A plugin bundles a working setup so other teams can install it. For jobs with nobody watching, one mode refuses anything that was not approved beforehand.',
+    ],
+    like: 'A company car scheme. The company sets the rules, each team picks its cars, drivers adjust their own seat, and whoever is driving is responsible for the driving.',
+    why: 'You will be asked what the company should fix in place, what teams may change, and how a named person stays responsible for code that AI wrote.',
+    watch: 'Writing "do not touch the live system" in the instructions is a request. A block in the settings is a limit.',
+    skills: ['sdkconfig', 'packaging', 'accountability'],
+    sources: ['https://code.claude.com/docs/en/permissions', 'https://code.claude.com/docs/en/settings', 'https://code.claude.com/docs/en/hooks-guide', 'https://code.claude.com/docs/en/plugins', 'https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
+  },
 ]
 
 // The first idea that explains a skill, or undefined if none does.

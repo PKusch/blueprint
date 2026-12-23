@@ -498,6 +498,31 @@ function Paper() {
   )
 }
 
+// 18. Claude Code for a team: three layers of settings, and a person who signs off.
+function Team() {
+  return (
+    <Frame title="Three layers of settings, company, project and personal, around Claude Code. The code it writes goes to a named person who reviews it before it goes live">
+      <Heads />
+      <Box x={20} y={25} w={300} h={210} fill={C.amberPale} stroke={C.amber} />
+      <T x={170} y={50} size={13} weight={600}>Company: security rules 🔒</T>
+      <Box x={45} y={65} w={250} h={150} fill={C.sky} stroke={C.blue} />
+      <T x={170} y={90} size={13} weight={600}>Project: shared with the team</T>
+      <Box x={70} y={105} w={200} h={90} fill={C.white} />
+      <T x={170} y={130} size={13} weight={600}>You: your own taste</T>
+      <T x={170} y={168} size={16} weight={600} fill={C.navy}>Claude Code</T>
+      <Arrow x1={324} y1={130} x2={392} y2={130} label="code" ly={118} />
+      <circle cx={435} cy={112} r="13" fill={C.navy} />
+      <path d="M410,158 a25,25 0 0 1 50,0 z" fill={C.navy} />
+      <T x={435} y={182} size={13} weight={600}>A named person</T>
+      <T x={435} y={200} size={12} fill={C.muted}>reads and approves</T>
+      <Arrow x1={478} y1={130} x2={530} y2={130} color={C.green} />
+      <Box x={534} y={102} w={86} h={56} fill={C.greenPale} stroke={C.green} />
+      <T x={577} y={135} size={14} weight={600}>Goes live</T>
+      <T x={320} y={275} size={14} fill={C.muted}>Settings limit what it can do. A person answers for what it wrote.</T>
+    </Frame>
+  )
+}
+
 export const PICTURES = {
   model: Model, context: Context, caching: Caching, prompts: Prompts, tools: Tools, agents: Agents,
   mcp: Mcp, retrieval: Retrieval, skills: Skills, evals: Evals, guardrails: Guardrails, deployment: Deployment,
@@ -506,4 +531,5 @@ export const PICTURES = {
   cause: Cause,
   fairness: Fairness,
   paper: Paper,
+  team: Team,
 }
