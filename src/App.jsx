@@ -126,7 +126,7 @@ export default function App() {
         {tab === 'facts' && <ExamFacts />}
       </main>
       <footer>
-        Unofficial study aid, not made or endorsed by Anthropic. Exam facts from the official exam guide, version 1.1 (7 December 2026); ideas checked against the Claude docs on 21 December 2026. Your progress stays in this browser.
+        Unofficial study aid, not made or endorsed by Anthropic. Exam facts from the official exam guide, version 1.1 (7 December 2026); each idea page gives its sources and the date they were checked. Your progress stays in this browser.
       </footer>
     </>
   )
