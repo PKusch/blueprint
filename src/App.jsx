@@ -31,6 +31,7 @@ export default function App() {
   const [concept, setConcept] = useState(first.concept ?? null)
   const [learn, setLearn] = useState(first.learn ?? 'ideas')
   const [study, setStudy] = useState(first.study ?? 'map')
+  const [startMissed, setStartMissed] = useState(false) // set by the mock exam's practise button
   const [drill, setDrill] = useState(first.drill ?? 'practice')
   const [openSkill, setOpenSkill] = useState(first.openSkill ?? null)
   const [onlySkill, setOnlySkill] = useState(null)
@@ -114,15 +115,15 @@ export default function App() {
           <>
             <p className="kicker">Step 3 of 3</p>
             <div className="subnav" role="group" aria-label="How to drill">
-              {DRILL.map(([id, label]) => <button key={id} type="button" aria-pressed={drill === id} onClick={() => setDrill(id)}>{label}</button>)}
+              {DRILL.map(([id, label]) => <button key={id} type="button" aria-pressed={drill === id} onClick={() => { setStartMissed(false); setDrill(id) }}>{label}</button>)}
             </div>
             {drill === 'practice' && (
-              <Quiz key={onlySkill || 'all'} progress={progress} onlySkill={onlySkill}
+              <Quiz key={onlySkill || 'all'} progress={progress} onlySkill={onlySkill} startMissed={startMissed}
                 onClearSkill={() => setOnlySkill(null)}
                 onAnswer={(id, ok) => setProgress((p) => record(p, id, ok))}
                 onDiagram={toDiagram} onIdea={toIdea} />
             )}
-            {drill === 'mock' && <MockExam onPractise={() => { setOnlySkill(null); setDrill('practice'); go('drill') }} onFinish={(rows) => setProgress((p) => rows.reduce((acc, [id, ok]) => record(acc, id, ok), p))} />}
+            {drill === 'mock' && <MockExam onPractise={() => { setOnlySkill(null); setStartMissed(true); setDrill('practice'); go('drill') }} onFinish={(rows) => setProgress((p) => rows.reduce((acc, [id, ok]) => record(acc, id, ok), p))} />}
           </>
         )}
         {tab === 'facts' && <ExamFacts />}

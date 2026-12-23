@@ -2,14 +2,18 @@ import { useMemo, useState } from 'react'
 import { QUESTIONS } from './data/questions.js'
 import { skillById, DOMAINS } from './data/exam.js'
 import { ideaForSkill } from './data/concepts.js'
-import { nextQuestions } from './progress.js'
+import { nextQuestions, missed } from './progress.js'
 import { arrange } from './arrange.js'
 
-export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDiagram, onIdea }) {
-  const [domain, setDomain] = useState(0)
+const MISSED = -1 // a choice in the area list, next to the seven areas
+
+export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDiagram, onIdea, startMissed = false }) {
+  const [domain, setDomain] = useState(startMissed ? MISSED : 0)
+  const missedNow = missed(progress, QUESTIONS).length
   const pool = useMemo(() => {
     let qs = QUESTIONS
     if (onlySkill) qs = qs.filter((q) => q.skill === onlySkill)
+    else if (domain === MISSED) qs = missed(progress, qs)
     else if (domain) qs = qs.filter((q) => skillById[q.skill].domain === domain)
     return nextQuestions(progress, qs)
     // The order is fixed when the filter changes, not after every answer.
@@ -44,6 +48,7 @@ export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDi
         <label className="filter">Area:{' '}
           <select value={domain} onChange={(e) => { setDomain(Number(e.target.value)); setIndex(0); setPicked(null) }}>
             <option value={0}>All seven areas</option>
+            <option value={MISSED} disabled={!missedNow && domain !== MISSED}>Only the ones I got wrong ({missedNow})</option>
             {DOMAINS.map((d) => <option key={d.id} value={d.id}>{d.id}. {d.plain}</option>)}
           </select>
         </label>

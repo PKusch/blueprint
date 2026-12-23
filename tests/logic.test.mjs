@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { STEPS, assess, BEST } from '../src/gates.js'
 import { simulate } from '../src/retry.js'
-import { emptyProgress, record, skillStatus, clean, nextQuestions, load, save } from '../src/progress.js'
+import { missed, emptyProgress, record, skillStatus, clean, nextQuestions, load, save } from '../src/progress.js'
 
 const all = new Set(STEPS.map((s) => s.id))
 
@@ -77,6 +77,14 @@ test('progress: missed questions come back first, then unseen ones', () => {
   let p = record(emptyProgress(), 'a', true)
   p = record(p, 'c', false)
   assert.deepEqual(nextQuestions(p, qs).map((q) => q.id), ['c', 'b', 'a'])
+})
+
+test('progress: a question leaves the missed list once it is answered right', () => {
+  const qs = [{ id: 'a' }, { id: 'b' }]
+  let p = record(record(emptyProgress(), 'a', false), 'b', true)
+  assert.deepEqual(missed(p, qs).map((q) => q.id), ['a'])
+  p = record(p, 'a', true)
+  assert.deepEqual(missed(p, qs), [])
 })
 
 test('progress: a damaged saved file is cleaned, not trusted', () => {

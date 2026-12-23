@@ -62,6 +62,9 @@ export function nextQuestions(progress, questions) {
   return [...questions].sort((a, b) => rank(a) - rank(b))
 }
 
+// The questions whose latest answer was wrong.
+export const missed = (progress, questions) => questions.filter((q) => progress.answers[q.id]?.last === 'wrong')
+
 export function load(storage = globalThis.localStorage) {
   try {
     return clean(JSON.parse(storage?.getItem(KEY) || 'null'))
