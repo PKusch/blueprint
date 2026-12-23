@@ -4,7 +4,7 @@
 
 **Understand the decisions, not the code.**
 
-An unofficial, visual study guide for the Claude Certified Architect – Professional exam, written for people who don't write code. Twelve ideas drawn as pictures, the whole exam on one page, and practice with a timed mock exam.
+An unofficial, visual study guide for the Claude Certified Architect – Professional exam, written for people who don't write code. Eighteen ideas drawn as pictures, the whole exam on one page, and practice with a timed mock exam.
 
 [**Open it**](https://pkusch.github.io/blueprint/) · [What's inside](#whats-inside) · [Where the facts come from](#where-the-facts-come-from) · [Run it](#run-it-yourself)
 
@@ -22,7 +22,7 @@ The Professional exam asks you to make the right call in a business situation: w
 
 | | Step | What you do there |
 |:-:|---|---|
-| **1** | **Learn the ideas** | 12 ideas behind every exam question, each drawn as a picture, and a word list |
+| **1** | **Learn the ideas** | 18 ideas behind the exam questions, each drawn as a picture, and a word list |
 | **2** | **Study the exam** | The whole exam on one page, plus two diagrams you can change |
 | **3** | **Drill for the day** | 39 practice questions and a timed mock exam |
 | | **About the exam** | Length, pass mark, price, retakes and the seven areas, from the official guide |
@@ -31,9 +31,9 @@ Your progress stays in your browser. Nothing is sent anywhere. Every page has it
 
 ### 1 · Learn the ideas
 
-The model, its instructions, the context window, cost and caching, tools, agents, MCP, finding information, Skills, evaluations, guardrails, and where Claude runs. Each idea has its own picture, the idea in plain words, an everyday comparison, why an architect needs it, the trap the exam sets, and links to the exam skills that use it.
+Twelve explain how it works: the model, its instructions, the context window, cost and caching, tools, agents, MCP, finding information, Skills, evaluations, guardrails, and where Claude runs. Six are about making the decision: checking the whole design, choosing by value, finding the cause of a wrong answer, unfair results, promises and handing over, and Claude Code for a whole team. Every one of the 39 exam skills has an idea behind it. Each idea has its own picture, the idea in plain words, an everyday comparison, why an architect needs it, the trap the exam sets, and links to the exam skills that use it.
 
-A word list explains 26 terms in plain English, from agent to zero data retention.
+A word list explains 32 terms in plain English, from agent to zero data retention.
 
 <p align="center"><img src="docs/screens/learn-3.png" alt="Twelve idea cards, each with a small picture" width="820"><br><sub>Twelve ideas, taken in order</sub></p>
 
@@ -54,7 +54,7 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 ### 3 · Drill for the day
 
-39 practice questions, one for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it where there is one, and questions you miss come back first. The timed mock exam runs all 39 at the real exam's pace (120 minutes for 70 questions, so 67 minutes here) with no answers until you hand in, then shows your score by area and lets you practise what you got wrong.
+39 practice questions, one for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it, and questions you miss come back first. The timed mock exam runs all 39 at the real exam's pace (120 minutes for 70 questions, so 67 minutes here) with no answers until you hand in, then shows your score by area and lets you practise what you got wrong.
 
 <p align="center"><img src="docs/screens/practice-3.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 
@@ -63,7 +63,7 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 ## Where the facts come from
 
 - Exam facts, the seven areas, their weights and the 39 skills come from Anthropic's [Claude Certified Architect – Professional Exam Guide](https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf), version 1.1, effective 7 December 2026. Skill names are the guide's; the plain-words explanations are this project's.
-- The twelve ideas are checked against the [Claude documentation](https://platform.claude.com/docs) (read 21 December 2026); each idea page links the pages it rests on. Questions that lean on a specific page link to it too.
+- The ideas are checked against the exam guide, the [Claude documentation](https://platform.claude.com/docs) and the [Claude Code documentation](https://code.claude.com/docs). Each idea page links the pages it rests on and gives the date they were read. Questions that lean on a specific page link to it too.
 - The practice questions are written for this project. None is copied from the exam or from the guide's sample questions.
 
 Anthropic can change the exam without notice. Check the current guide before you book.
