@@ -10,6 +10,13 @@ function seed(text) {
   return h >>> 0
 }
 
+// Which answer a key press picks: A to D, or 1 to 4. -1 for any other key.
+export function keyToOption(key) {
+  const k = String(key).toLowerCase()
+  if (k.length !== 1) return -1
+  return Math.max('abcd'.indexOf(k), '1234'.indexOf(k))
+}
+
 export function arrange(q, questions = QUESTIONS) {
   const place = Math.max(questions.findIndex((x) => x.id === q.id), 0) % q.options.length
   const wrong = q.options.map((_, i) => i).filter((i) => i !== q.answer)

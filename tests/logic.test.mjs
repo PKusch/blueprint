@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { keyToOption } from '../src/arrange.js'
 import { STEPS, assess, BEST } from '../src/gates.js'
 import { simulate } from '../src/retry.js'
 import { missed, emptyProgress, record, skillStatus, clean, nextQuestions, load, save } from '../src/progress.js'
@@ -102,4 +103,9 @@ test('progress: saves and loads through storage, and survives broken storage', (
   const broken = { getItem: () => '{not json', setItem: () => { throw new Error('full') } }
   assert.deepEqual(load(broken), emptyProgress())
   assert.doesNotThrow(() => save(emptyProgress(), broken))
+})
+
+test('practice keys: letters and numbers pick an answer, other keys do nothing', () => {
+  assert.deepEqual(['a', 'D', '1', '4'].map(keyToOption), [0, 3, 0, 3])
+  for (const k of ['e', '5', 'Enter', 'Tab', '', ' ', undefined]) assert.equal(keyToOption(k), -1, String(k))
 })

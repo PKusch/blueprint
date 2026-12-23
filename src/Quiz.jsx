@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { QUESTIONS } from './data/questions.js'
 import { skillById, DOMAINS } from './data/exam.js'
 import { ideaForSkill } from './data/concepts.js'
 import { nextQuestions, missed } from './progress.js'
-import { arrange } from './arrange.js'
+import { arrange, keyToOption } from './arrange.js'
 
 const MISSED = -1 // a choice in the area list, next to the seven areas
 
@@ -22,6 +22,26 @@ export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDi
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState(null)
   const q = pool[index % Math.max(pool.length, 1)]
+
+  const card = useRef(null)
+  const nextButton = useRef(null)
+  const byKey = useRef(false)
+  // A to D (or 1 to 4) picks an answer. Enter then goes on, because the Next button has the focus.
+  useEffect(() => {
+    const press = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || /^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return
+      const i = keyToOption(e.key)
+      if (i < 0 || picked !== null) return
+      byKey.current = true
+      card.current?.querySelectorAll('.options button')[i]?.click()
+    }
+    window.addEventListener('keydown', press)
+    return () => window.removeEventListener('keydown', press)
+  }, [picked])
+  useEffect(() => {
+    if (picked !== null && byKey.current) nextButton.current?.focus()
+    byKey.current = false
+  }, [picked])
 
   if (!q) return <p>No questions here yet.</p>
   const skill = skillById[q.skill]
@@ -53,9 +73,9 @@ export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDi
           </select>
         </label>
       )}
-      <p className="muted">Question {(index % pool.length) + 1} of {pool.length}. Ones you got wrong come back first.</p>
+      <p className="muted">Question {(index % pool.length) + 1} of {pool.length}. Ones you got wrong come back first. On a keyboard, press A to D to answer and Enter to go on.</p>
 
-      <article className="question">
+      <article className="question" ref={card}>
         <p className="kicker">Domain {skill.domain} · {skill.question}</p>
         <p className="stem">{q.stem}</p>
         <ol className="options" type="A">
@@ -76,7 +96,7 @@ export default function Quiz({ progress, onAnswer, onlySkill, onClearSkill, onDi
             <p>{q.why}</p>
             <p className="source">Skill: <em>{skill.name}</em>{q.source && <> · <a href={q.source} target="_blank" rel="noreferrer">Claude docs</a></>}</p>
             <div className="actions">
-              <button type="button" onClick={next}>Next question</button>
+              <button type="button" ref={nextButton} onClick={next}>Next question</button>
               {idea && <button type="button" className="secondary" onClick={() => onIdea(idea.id)}>Read the idea: {idea.title}</button>}
               {q.diagram && <button type="button" className="secondary" onClick={() => onDiagram(q.diagram)}>See it as a diagram</button>}
             </div>
