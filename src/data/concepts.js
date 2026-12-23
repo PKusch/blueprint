@@ -175,6 +175,19 @@ export const CONCEPTS = [
     skills: ['e2e', 'reliability', 'monitoring'],
     sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
   },
+  {
+    id: 'value', title: 'Choosing by value', picture: 'value', checked: '23 December 2026',
+    oneLine: 'Of the options that stay inside the limits, pick the one that brings the most you can measure.',
+    plain: [
+      'Every project has limits: what it may cost, how long people will wait, what the service agreement says. An option that breaks a limit is out, however good it looks.',
+      'Among the ones left, compare what each brings in something you can count: hours saved, errors avoided, money earned. How often people ask for a feature is not the same as what it is worth.',
+    ],
+    like: 'Buying a car with a fixed budget. First cross out what you cannot afford, then compare what is left on what you need, not on which one the neighbours talk about.',
+    why: 'You will be given several sensible options and a hard limit. Check the limit first, then the measurable value, and you can explain why each of the others loses.',
+    watch: 'The option with the highest value is often a trap: it is the one that breaks the limit.',
+    skills: ['value', 'costopt', 'tier'],
+    sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
+  },
 ]
 
 // The first idea that explains a skill, or undefined if none does.

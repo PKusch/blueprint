@@ -383,8 +383,36 @@ function Design() {
   )
 }
 
+// 14. Value: options plotted by cost and value, with a budget line.
+function Value() {
+  const dots = [
+    [200, 190, 'Often asked for,', 'little gain', C.muted], [330, 110, 'Best choice', '', C.green], [530, 70, 'Most value,', 'over the limit', C.red],
+  ]
+  return (
+    <Frame title="Three options placed by cost and value. The one with the most value is past the budget line, so the best choice is the most valuable one inside it">
+      <Heads />
+      <rect x={90} y={30} width={350} height={200} fill={C.greenPale} />
+      <Arrow x1={90} y1={230} x2={615} y2={230} color={C.muted} />
+      <Arrow x1={90} y1={230} x2={90} y2={25} color={C.muted} />
+      <T x={52} y={130} size={13} fill={C.muted}>Value</T>
+      <T x={575} y={252} size={13} fill={C.muted}>Cost</T>
+      <line x1={440} y1={30} x2={440} y2={230} stroke={C.navy} strokeWidth="2" strokeDasharray="6 5" />
+      <T x={440} y={252} size={13} fill={C.navy} weight={600}>The limit</T>
+      {dots.map(([x, y, a, b, color]) => (
+        <g key={a}>
+          <circle cx={x} cy={y} r="13" fill={color} />
+          <T x={x} y={y - (b ? 38 : 22)} size={13} weight={600}>{a}</T>
+          {b && <T x={x} y={y - 22} size={13} weight={600}>{b}</T>}
+        </g>
+      ))}
+      <T x={320} y={285} size={14} fill={C.muted}>Cross out what breaks the limit. Then take the most value.</T>
+    </Frame>
+  )
+}
+
 export const PICTURES = {
   model: Model, context: Context, caching: Caching, prompts: Prompts, tools: Tools, agents: Agents,
   mcp: Mcp, retrieval: Retrieval, skills: Skills, evals: Evals, guardrails: Guardrails, deployment: Deployment,
   design: Design,
+  value: Value,
 }
