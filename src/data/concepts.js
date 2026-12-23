@@ -214,6 +214,19 @@ export const CONCEPTS = [
     skills: ['bias', 'coverage', 'risk'],
     sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
   },
+  {
+    id: 'paper', title: 'Promises, decisions and handing over', picture: 'paper', checked: '23 December 2026',
+    oneLine: 'Three documents that keep a project honest once other people depend on it.',
+    plain: [
+      "A service agreement (SLA) says what you promise. Claude's answers can vary and can be wrong, so promise a target you have measured in testing, and say who checks the cases that matter most.",
+      'A decision record (ADR) says what you chose, what you gave up and what could still go wrong. A runbook tells the team that takes over what to do when a known problem happens, such as a model being retired, and who to call.',
+    ],
+    like: 'Selling a house. The advert must be true, the survey lists the known faults, and the folder on the kitchen table explains how to restart the boiler.',
+    why: 'The exam gives you a sentence from a meeting note, a contract or a decision record, and asks what is wrong with it. It also asks what is missing from a handover.',
+    watch: 'Words like "always" and "never" about what Claude will say are a warning sign in any document.',
+    skills: ['commitments', 'adr', 'handoff'],
+    sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf', 'https://platform.claude.com/docs/en/about-claude/model-deprecations'],
+  },
 ]
 
 // The first idea that explains a skill, or undefined if none does.

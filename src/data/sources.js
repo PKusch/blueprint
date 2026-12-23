@@ -1,5 +1,6 @@
 // The title of each page the ideas are checked against, as shown on the page.
 export const SOURCE_NAMES = {
+  'https://platform.claude.com/docs/en/about-claude/model-deprecations': 'Model deprecations',
   'https://platform.claude.com/docs/en/about-claude/models/choosing-a-model': 'Choosing the right model',
   'https://platform.claude.com/docs/en/about-claude/pricing': 'Pricing',
   'https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview': 'Agent Skills',

@@ -468,6 +468,36 @@ function Fairness() {
   )
 }
 
+// 17. Three documents: the promise, the decision, the runbook.
+function Paper() {
+  const sheets = [
+    ['The promise', ['A target you measured', 'Who checks the rest', 'Not "never wrong"']],
+    ['The decision', ['What we chose', 'What we gave up', 'What could go wrong']],
+    ['The runbook', ['If this happens', 'Do this', 'Call this person']],
+  ]
+  return (
+    <Frame title="Three sheets of paper: the promise with a measured target, the decision with its trade-off and risk, and the runbook with what to do and who to call">
+      {sheets.map(([title, lines], i) => {
+        const x = 25 + i * 203
+        return (
+          <g key={title}>
+            <Box x={x} y={30} w={184} h={190} fill={C.white} stroke={C.navy} r={4} />
+            <T x={x + 92} y={64} size={16} weight={600} fill={C.navy}>{title}</T>
+            <line x1={x + 20} y1={80} x2={x + 164} y2={80} stroke={C.line} strokeWidth="2" />
+            {lines.map((l, k) => (
+              <g key={l}>
+                <circle cx={x + 24} cy={106 + k * 36} r="4" fill={l.startsWith('Not') ? C.red : C.green} />
+                <T x={x + 36} y={111 + k * 36} size={13} anchor="start">{l}</T>
+              </g>
+            ))}
+          </g>
+        )
+      })}
+      <T x={320} y={262} size={14} fill={C.muted}>Before you sell it, while you build it, and when someone else runs it.</T>
+    </Frame>
+  )
+}
+
 export const PICTURES = {
   model: Model, context: Context, caching: Caching, prompts: Prompts, tools: Tools, agents: Agents,
   mcp: Mcp, retrieval: Retrieval, skills: Skills, evals: Evals, guardrails: Guardrails, deployment: Deployment,
@@ -475,4 +505,5 @@ export const PICTURES = {
   value: Value,
   cause: Cause,
   fairness: Fairness,
+  paper: Paper,
 }
