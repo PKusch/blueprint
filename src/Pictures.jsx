@@ -358,7 +358,33 @@ function Deployment() {
   )
 }
 
+// 13. The whole design: a wide pipe with one narrow part.
+function Design() {
+  const parts = [['Requests', 'come in', 120], ['Claude', 'reads and decides', 120], ['Old stock', 'system', 40], ['Answers', 'go out', 120]]
+  return (
+    <Frame title="Work flowing through four parts of a system. Three are wide, and the old stock system in the third place is narrow, so work queues in front of it">
+      <Heads />
+      {parts.map(([a, b, h], i) => {
+        const narrow = h < 100
+        const x = 30 + i * 150
+        return (
+          <g key={a}>
+            <Box x={x} y={140 - h / 2} w={130} h={h} fill={narrow ? C.redPale : C.greenPale} stroke={narrow ? C.red : C.green} />
+            {narrow
+              ? <T x={x + 65} y={145} size={13} weight={600}>{a} {b}</T>
+              : <><T x={x + 65} y={138} size={14} weight={600}>{a}</T><T x={x + 65} y={157} size={12} fill={C.muted}>{b}</T></>}
+          </g>
+        )
+      })}
+      {[92, 188].map((y) => <Arrow key={y} x1={330} y1={y === 92 ? 70 : 210} x2={362} y2={y === 92 ? 108 : 172} color={C.red} />)}
+      <T x={395} y={62} size={13} fill={C.red} weight={600}>Gives way first</T>
+      <T x={320} y={258} size={14} fill={C.muted}>Making the wide parts wider changes nothing.</T>
+    </Frame>
+  )
+}
+
 export const PICTURES = {
   model: Model, context: Context, caching: Caching, prompts: Prompts, tools: Tools, agents: Agents,
   mcp: Mcp, retrieval: Retrieval, skills: Skills, evals: Evals, guardrails: Guardrails, deployment: Deployment,
+  design: Design,
 }

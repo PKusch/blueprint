@@ -162,6 +162,19 @@ export const CONCEPTS = [
     skills: ['surface', 'compliance'],
     sources: ['https://platform.claude.com/docs/en/manage-claude/data-residency', 'https://platform.claude.com/docs/en/manage-claude/api-and-data-retention', 'https://platform.claude.com/docs/en/models/overview'],
   },
+  {
+    id: 'design', title: 'Checking the whole design', picture: 'design', checked: '23 December 2026',
+    oneLine: 'Follow the work from start to finish and find the part that gives way first.',
+    plain: [
+      'A system built on Claude has more parts than Claude: what comes in, the systems it looks things up in, what goes out, and how anyone learns that it went wrong.',
+      'Reviewing the whole design means asking two questions of every part. What happens when ten times as many people use it? What happens when someone you do not trust uses it?',
+    ],
+    like: 'Planning a wedding for 200 in a hall with one narrow door. The food and the band can be perfect, and the evening still goes wrong at the door.',
+    why: 'The exam describes a system that worked in a small trial and asks what breaks first at full size. The answer is often an ordinary system next to Claude, not Claude.',
+    watch: 'A better model or a longer prompt does not help when the slow part is somewhere else.',
+    skills: ['e2e', 'reliability', 'monitoring'],
+    sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
+  },
 ]
 
 // The first idea that explains a skill, or undefined if none does.
