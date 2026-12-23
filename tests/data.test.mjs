@@ -37,7 +37,7 @@ test('every question names a real skill, has four options and a valid answer', (
     assert.equal(q.options.length, 4, q.id)
     assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4, q.id)
     assert.ok(q.why.length > 60, q.id)
-    if (q.diagram) assert.ok(['gates', 'retry'].includes(q.diagram), q.id)
+    if (q.diagram) assert.ok(['gates', 'retry', 'order'].includes(q.diagram), q.id)
     if (q.source) assert.match(q.source, /^https:\/\/platform\.claude\.com\/docs\//, q.id)
   }
 })

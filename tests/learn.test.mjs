@@ -5,6 +5,7 @@ import { SKILLS, skillById } from '../src/data/exam.js'
 import { QUESTIONS } from '../src/data/questions.js'
 import { timeLimit, scoreMock, buildMock, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
 import { SOURCE_NAMES } from '../src/data/sources.js'
+import { fromHash } from '../src/address.js'
 import { arrange } from '../src/arrange.js'
 import { loadSeen, saveSeen } from '../src/seen.js'
 
@@ -33,6 +34,12 @@ test('every skill in the exam guide has an idea behind it', () => {
 test('the two parts hold every idea once, in order', () => {
   assert.deepEqual(PARTS.flatMap((p) => p.ideas), CONCEPTS)
   for (const p of PARTS) assert.ok(p.ideas.length >= 6, p.title)
+})
+
+test('a diagram named by an idea has an address', () => {
+  const named = CONCEPTS.filter((c) => c.diagram)
+  assert.equal(named.length, 3)
+  for (const c of named) assert.equal(fromHash(`#study/${c.diagram}`).study, c.diagram)
 })
 
 test('every source an idea cites has a name to show', () => {

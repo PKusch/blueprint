@@ -44,7 +44,7 @@ export const CONCEPTS = [
     sources: ['https://platform.claude.com/docs/en/build-with-claude/context-windows'],
   },
   {
-    id: 'caching', title: 'Tokens, cost and caching', picture: 'caching',
+    id: 'caching', title: 'Tokens, cost and caching', picture: 'caching', diagram: 'order',
     oneLine: 'You pay by the piece of text, and text that repeats at the start can be reused cheaply.',
     plain: [
       'Claude is billed per token, for what goes in and what comes out. Output costs five times as much as input on the current price list.',
@@ -58,7 +58,7 @@ export const CONCEPTS = [
     sources: ['https://platform.claude.com/docs/en/build-with-claude/prompt-caching', 'https://platform.claude.com/docs/en/about-claude/pricing'],
   },
   {
-    id: 'tools', title: 'Tools: how Claude acts', picture: 'tools',
+    id: 'tools', title: 'Tools: how Claude acts', picture: 'tools', diagram: 'retry',
     oneLine: 'Claude asks for an action; your code (or Anthropic, for its own tools) carries it out.',
     plain: [
       'The docs put it plainly: the model never runs anything on its own. When Claude needs something done (look up a booking, send an email) it sends a structured request. Your code runs it and hands back the result.',
@@ -137,7 +137,7 @@ export const CONCEPTS = [
     sources: ['https://platform.claude.com/docs/en/test-and-evaluate/develop-tests'],
   },
   {
-    id: 'guardrails', title: 'Guardrails and human approval', picture: 'guardrails',
+    id: 'guardrails', title: 'Guardrails and human approval', picture: 'guardrails', diagram: 'gates',
     oneLine: 'Checks placed where a mistake would be costly, and nowhere they only slow things down.',
     plain: [
       'Guardrails are the controls around Claude: what it may access, what it may do, what a person must approve, and what is logged.',

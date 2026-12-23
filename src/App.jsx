@@ -95,7 +95,7 @@ export default function App() {
             <div className="subnav" role="group" aria-label="What to learn">
               {LEARN.map(([id, label]) => <button key={id} type="button" aria-pressed={learn === id} onClick={() => setLearn(id)}>{label}</button>)}
             </div>
-            {learn === 'ideas' && <Learn open={concept} onOpen={openConcept} seen={seen} onSkill={toSkill} />}
+            {learn === 'ideas' && <Learn open={concept} onOpen={openConcept} seen={seen} onSkill={toSkill} onDiagram={toDiagram} />}
             {learn === 'words' && <WordList onIdea={toIdea} />}
           </>
         )}

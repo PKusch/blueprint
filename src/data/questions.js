@@ -96,7 +96,7 @@ export const QUESTIONS = [
     why: 'The right model is the one that meets every hard limit at once: speed, cost and quality. Simple questions at volume usually point to a smaller model, but only if it passes the tests. "Always the biggest" breaks the speed and cost limits. "Cheapest without testing" ignores quality.',
   },
   {
-    id: 'q-cache-order', skill: 'cache',
+    id: 'q-cache-order', skill: 'cache', diagram: 'order',
     stem: "Each request sends, in this order: today's customer question, a 20-page policy manual that never changes, and the fixed instructions. Costs are high. What should change?",
     options: [
       "Put the manual and instructions first and the question last, so the unchanging start can be cached.",
@@ -324,7 +324,7 @@ export const QUESTIONS = [
     why: "Read the log in order and stop at the first step that went wrong. The search returned the wrong document, and Claude reported it faithfully. A made-up answer would not match the document. No model can know about a company's new policy unless it is given it. Nothing in the log points to the prompt.",
   },
   {
-    id: 'q-costopt-clock', skill: 'costopt',
+    id: 'q-costopt-clock', skill: 'costopt', diagram: 'order',
     stem: "A report tool's bill doubled in a month, with the same number of requests. Use of the cache fell from 90 percent to almost nothing after someone added the current time to the first line of the instructions. What should be done?",
     options: [
       "Move the time to the end of the request, so that the unchanged part can be reused.",

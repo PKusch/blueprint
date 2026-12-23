@@ -4,7 +4,7 @@ import { SOURCE_NAMES } from './data/sources.js'
 import { skillById } from './data/exam.js'
 import { PICTURES } from './Pictures.jsx'
 
-export default function Learn({ open, onOpen, onSkill, seen }) {
+export default function Learn({ open, onOpen, onSkill, onDiagram, seen }) {
   const top = useRef(null)
   const shown = useRef(open)
   // Go to the top when another idea opens, but leave the menu in view on arrival.
@@ -68,6 +68,7 @@ export default function Learn({ open, onOpen, onSkill, seen }) {
           <div className="callout watch"><h3>Exam trap</h3><p>{c.watch}</p></div>
         </aside>
       </div>
+      {c.diagram && <div className="actions"><button type="button" onClick={() => onDiagram(c.diagram)}>Try it in a diagram</button></div>}
       <section className="where">
         <h3>Where it comes up in the exam</h3>
         <div className="chips">
