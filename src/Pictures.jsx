@@ -436,10 +436,43 @@ function Cause() {
   )
 }
 
+// 16. Fairness: a gap between two groups, and three places it can come from.
+function Fairness() {
+  const causes = [['The data', 'Add who is missing'], ['The instructions', 'Change the wording'], ['The test', 'Test every group']]
+  return (
+    <Frame title="Two groups with different results, and three possible causes, each with its own fix: the data, the instructions, or the test">
+      <Heads />
+      <T x={120} y={36} size={13} weight={600}>Good results</T>
+      <line x1={40} y1={220} x2={205} y2={220} stroke={C.line} strokeWidth="2" />
+      <rect x={60} y={70} width="50" height="150" rx="4" fill={C.green} />
+      <rect x={135} y={135} width="50" height="85" rx="4" fill={C.red} />
+      <T x={85} y={240} size={12} fill={C.muted}>Group A</T>
+      <T x={160} y={240} size={12} fill={C.muted}>Group B</T>
+      <Arrow x1={215} y1={145} x2={275} y2={145} label="Why?" ly={132} />
+      <T x={365} y={36} size={13} weight={600}>The cause</T>
+      <T x={538} y={36} size={13} weight={600}>Its fix</T>
+      {causes.map(([a, b], i) => {
+        const y = 52 + i * 66
+        return (
+          <g key={a}>
+            <Box x={290} y={y} w={150} h={50} fill={C.amberPale} stroke={C.amber} />
+            <T x={365} y={y + 30} size={13} weight={600}>{a}</T>
+            <Arrow x1={442} y1={y + 25} x2={460} y2={y + 25} color={C.green} />
+            <Box x={463} y={y} w={150} h={50} fill={C.greenPale} stroke={C.green} />
+            <T x={538} y={y + 30} size={13}>{b}</T>
+          </g>
+        )
+      })}
+      <T x={320} y={280} size={14} fill={C.muted}>An average hides this. Test each group on its own.</T>
+    </Frame>
+  )
+}
+
 export const PICTURES = {
   model: Model, context: Context, caching: Caching, prompts: Prompts, tools: Tools, agents: Agents,
   mcp: Mcp, retrieval: Retrieval, skills: Skills, evals: Evals, guardrails: Guardrails, deployment: Deployment,
   design: Design,
   value: Value,
   cause: Cause,
+  fairness: Fairness,
 }

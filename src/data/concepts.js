@@ -201,6 +201,19 @@ export const CONCEPTS = [
     skills: ['rootcause', 'monitoring', 'retrieval'],
     sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
   },
+  {
+    id: 'fairness', title: 'When results are unfair', picture: 'fairness', checked: '23 December 2026',
+    oneLine: 'If one group gets worse results, find out which part causes it before you fix it.',
+    plain: [
+      'An assistant can work well on average and still work badly for one group of people. You only see that when you test each group separately.',
+      'The gap can come from the data (one group is missing or out of date), from the instructions (a rule that sounds neutral but is not), or from the test itself (nobody checked that group). Each cause has its own fix.',
+    ],
+    like: 'A height chart by the ride at a fair. If shorter adults keep being turned away, look at who drew the line and why, not at the people in the queue.',
+    why: 'You will be shown a gap between groups and asked for the cause and the matching fix. Afterwards, test again by group to show that the gap has closed.',
+    watch: 'A line in the prompt that says "be fair" does not remove a rule, or a gap in the data, that causes the difference.',
+    skills: ['bias', 'coverage', 'risk'],
+    sources: ['https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946420/Claude_Certified_Architect_-_Professional_Exam_Guide_Updated_Dec_7.pdf'],
+  },
 ]
 
 // The first idea that explains a skill, or undefined if none does.
