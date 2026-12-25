@@ -946,4 +946,42 @@ export const QUESTIONS = [
     answer: 0,
     why: "When that person moves on, the policies stop being updated and the answers slowly go out of date, with no error to warn anyone. A handover must name every job that a person does by hand, and who does it next. The other facts are history. Nothing stops working without them.",
   },
+  {
+    id: 'q-sdk-plan', skill: 'sdkconfig',
+    stem: "A team wants Claude Code to study an old payroll system and suggest improvements. Nobody wants files edited until a person has read the suggestions and agreed. Which setup fits best?",
+    options: [
+      "Plan mode, where Claude looks around, writes a plan and waits for approval before it edits.",
+      "The mode that accepts file edits automatically, with a person reading all the changes at the end of the day.",
+      "The mode that skips the permission checks, with a line in the prompt that asks Claude not to edit anything.",
+      "No Claude Code at all, because it always edits files.",
+    ],
+    answer: 0,
+    why: "Plan mode is made for looking before changing. Accepting edits automatically means the files have changed before anyone reads a word. A line in the prompt is a request, not a limit. The docs add that a command run while planning can still change files, so block risky commands in the settings too.",
+    source: 'https://code.claude.com/docs/en/permission-modes',
+  },
+  {
+    id: 'q-accountability-twominutes', skill: 'accountability',
+    stem: "Every change that Claude writes has a named approver. The records show that changes of 2,000 lines are approved within two minutes. What should the team do?",
+    options: [
+      "Keep changes small enough to read, and ask the approver to explain what each one does.",
+      "Nothing, because every change has a named approver and so somebody is responsible for it.",
+      "Add a second approver to each change, so that two names are on the record and not just one.",
+      "Stop recording how long approvals take, since the numbers put reviewers under pressure.",
+    ],
+    answer: 0,
+    why: "Nobody reads 2,000 lines in two minutes, so the name on the record belongs to someone who does not know what they approved. Small changes make a real review possible, and explaining one shows that it took place. A second name added in the same way is one more signature without a reader.",
+  },
+  {
+    id: 'q-packaging-catalogue', skill: 'packaging',
+    stem: "A company has checked twenty Claude Code plugins and put them in its own catalogue. Staff can still install any plugin they find elsewhere. How can the company make sure that only checked ones are used?",
+    options: [
+      "Set the allowed catalogues in the settings that the company controls.",
+      "Send all staff a message that lists the twenty plugins and asks them to use no others.",
+      "Put the list in each project's own settings, where every team can change it to suit its work.",
+      "Check everyone's computer once a year and remove the plugins that are not on the list.",
+    ],
+    answer: 0,
+    why: "A rule that everyone must follow belongs in managed settings, which the company sets and staff cannot change. A message only asks. A list that each team can edit is not a limit. A yearly check leaves an unsafe plugin in place for months. The docs suggest also switching off plugins loaded straight from a folder or a link.",
+    source: 'https://code.claude.com/docs/en/plugins/org',
+  },
 ]
