@@ -24,7 +24,7 @@ The Professional exam asks you to make the right call in a business situation: w
 |:-:|---|---|
 | **1** | **Learn the ideas** | 18 ideas behind the exam questions, each drawn as a picture, and a word list |
 | **2** | **Study the exam** | The whole exam on one page, plus three diagrams you can change |
-| **3** | **Drill for the day** | 60 practice questions and a timed mock exam |
+| **3** | **Drill for the day** | 78 practice questions and a timed mock exam |
 | | **About the exam** | Length, pass mark, price, retakes and the seven areas, from the official guide |
 
 Your progress stays in your browser. Nothing is sent anywhere. Every page has its own address, so you can bookmark where you stopped.
@@ -57,11 +57,11 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 ### 3 · Drill for the day
 
-60 practice questions: at least one for every skill in the guide, and two for every skill in the three areas that carry the most marks. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it, and questions you miss come back first. You can practise only the ones you got wrong, answer from the keyboard, or clear your answers and start again. The timed mock exam runs all 60 at the real exam's pace (120 minutes for 70 questions, so 103 minutes here) with no answers until you hand in, then shows your score by area and lets you practise what you got wrong.
+78 practice questions, two for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it, and questions you miss come back first. You can practise only the ones you got wrong, answer from the keyboard, or clear your answers and start again. The timed mock exam is the size of the real one: 70 questions in 120 minutes. It draws them from the 78 and gives each area its share of the marks. You see no answers until you hand in, then it shows your score by area and lets you practise what you got wrong.
 
 <p align="center"><img src="docs/screens/practice-4.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 
-<p align="center"><img src="docs/screens/mock-4.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam at the real pace</sub></p>
+<p align="center"><img src="docs/screens/mock-4.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam, the same length as the real one</sub></p>
 
 ## Where the facts come from
 
@@ -74,7 +74,7 @@ Anthropic can change the exam without notice. Check the current guide before you
 ## How far to trust it
 
 - It is not made or endorsed by Anthropic.
-- Each of the 39 skills has one or two practice questions, and three diagrams cover a few of them. That is a start, not proof that you know the skill.
+- Each of the 39 skills has two practice questions, and three diagrams cover a few of them. That is a start, not proof that you know the skill.
 - The guide expects experience building with Claude. Blueprint helps you understand the decisions; it does not replace doing the work.
 
 ## Run it yourself
@@ -86,7 +86,7 @@ npm install
 npm run dev
 ```
 
-`npm test` checks the exam data against the guide (seven weights adding to 100, 39 skills), that every skill has a question, every question's answer, that right answers are not given away by length or position, that every idea points at real exam skills and has a picture, the mock exam's timing and scoring, and the logic behind both diagrams.
+`npm test` checks the exam data against the guide (seven weights adding to 100, 39 skills), that every skill has two questions, every question's answer, that right answers are not given away by length or position, that every idea points at real exam skills and has a picture, the mock exam's length, timing and scoring, and the logic behind the diagrams.
 
 ## Licence
 
