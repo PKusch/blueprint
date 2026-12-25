@@ -910,4 +910,40 @@ export const QUESTIONS = [
     answer: 0,
     why: "Four messages in 2,000 cannot move the average, so a good score said nothing about Welsh. Measuring each language shows how big the gap is, and whether a later fix has closed it. A line about fairness changes neither the test nor the answers in any way you could see.",
   },
+  {
+    id: 'q-commitments-both', skill: 'commitments',
+    stem: "Notes from a client meeting say: \"Every answer appears within two seconds, and a specialist checks every answer before the customer sees it.\" What should the architect do?",
+    options: [
+      "Tell the client that the two clash, and agree which answers need a specialist and may take longer.",
+      "Write both into the agreement, and hire more specialists so that somebody is always ready to check.",
+      "Write in the two seconds only, and leave it to the project team to mention the specialist later on.",
+      "Pick the fastest model, which leaves the specialist more of the two seconds.",
+    ],
+    answer: 0,
+    why: "No person can read and check an answer in two seconds, so no design keeps both promises. Asking the client is how you find out what they really need: often speed for simple questions and a check for serious ones. Dropping one promise without saying so only moves the argument to later.",
+  },
+  {
+    id: 'q-adr-nightly', skill: 'adr',
+    stem: "A decision record says: \"We chose a search index that is updated every night. There are no downsides.\" The head of sales points out that prices sometimes change during the day. Which revision is best?",
+    options: [
+      "Say that prices can be up to a day old, why that was accepted, and how same-day changes are handled.",
+      "Say that the index was chosen by the technical team after a careful look at all the options.",
+      "Say that Claude will notice when a price looks out of date and will warn the customer about it.",
+      "Take out the sentence about downsides and leave the rest as it is.",
+    ],
+    answer: 0,
+    why: "A useful record names what was given up, who feels it and what is done about it. Taking the sentence out hides the problem. Claude cannot be relied on to spot an old price, because nothing in the index says that it has changed.",
+  },
+  {
+    id: 'q-handoff-friday', skill: 'handoff',
+    stem: "A team hands over an assistant that answers questions about company policy. The pack has a runbook, a contact list and the test results. Which fact, if nobody wrote it down, will cause trouble first?",
+    options: [
+      "One of the project team loads the new policies by hand every Friday.",
+      "The project team compared three other designs before they settled on the one that was built.",
+      "The first version was shown to the board in spring and used a different name and colours.",
+      "The test questions were written by two people from the policy department over about a week.",
+    ],
+    answer: 0,
+    why: "When that person moves on, the policies stop being updated and the answers slowly go out of date, with no error to warn anyone. A handover must name every job that a person does by hand, and who does it next. The other facts are history. Nothing stops working without them.",
+  },
 ]
