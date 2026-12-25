@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { CONCEPTS, PARTS, ideaForSkill } from '../src/data/concepts.js'
-import { SKILLS, skillById } from '../src/data/exam.js'
+import { DOMAINS, SKILLS, skillById } from '../src/data/exam.js'
 import { QUESTIONS } from '../src/data/questions.js'
 import { timeLimit, scoreMock, buildMock, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
 import { SOURCE_NAMES } from '../src/data/sources.js'
@@ -61,11 +61,25 @@ test('mock exam keeps the real pace of 120 minutes for 70 questions', () => {
   assert.equal(clock(-5), '0:00')
 })
 
-test('mock exam uses every question once', () => {
-  let n = 0
-  const order = buildMock(QUESTIONS, () => ((n = (n * 9301 + 49297) % 233280) / 233280))
-  assert.equal(order.length, QUESTIONS.length)
-  assert.equal(new Set(order.map((q) => q.id)).size, QUESTIONS.length)
+const dice = () => { let n = 0; return () => ((n = (n * 9301 + 49297) % 233280) / 233280) }
+
+test('mock exam is as long as the real one and never repeats a question', () => {
+  const paper = buildMock(QUESTIONS, dice())
+  assert.equal(paper.length, 70)
+  assert.equal(new Set(paper.map((q) => q.id)).size, 70)
+})
+
+test('mock exam gives each area its share of the marks, within one question', () => {
+  const paper = buildMock(QUESTIONS, dice())
+  for (const d of DOMAINS) {
+    const n = paper.filter((q) => skillById[q.skill].domain === d.id).length
+    assert.ok(Math.abs(n - (70 * d.weight) / 100) < 1, `area ${d.id} has ${n}`)
+  }
+})
+
+test('mock exam uses every question when there are fewer than it needs', () => {
+  const few = QUESTIONS.slice(0, 9)
+  assert.deepEqual(buildMock(few, dice()).map((q) => q.id).sort(), few.map((q) => q.id).sort())
 })
 
 test('mock exam scoring counts right, wrong and blank, per domain', () => {

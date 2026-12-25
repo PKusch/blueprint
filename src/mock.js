@@ -1,5 +1,6 @@
-// A timed practice exam: every question, in a random order, with the real
-// exam's pace (120 minutes for 70 questions) and no feedback until the end.
+// A timed practice exam the size of the real one: 70 questions in 120 minutes,
+// drawn at random, with each area getting its share of the marks and no
+// feedback until the end.
 
 import { EXAM, DOMAINS, skillById } from './data/exam.js'
 import { arrange } from './arrange.js'
@@ -10,13 +11,39 @@ export function timeLimit(count) {
   return Math.round(count * SECONDS_PER_QUESTION)
 }
 
-export function buildMock(questions, random = Math.random) {
-  const order = [...questions]
+function shuffle(list, random) {
+  const order = [...list]
   for (let i = order.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1))
     ;[order[i], order[j]] = [order[j], order[i]]
   }
   return order
+}
+
+// How many questions each area gets. Whole shares first, then the places left
+// over go to the areas that lost the most to rounding, if they have questions.
+export function shares(questions, size = EXAM.questions) {
+  const total = Math.min(size, questions.length)
+  const rows = DOMAINS.map((d) => {
+    const have = questions.filter((q) => skillById[q.skill].domain === d.id).length
+    const exact = (total * d.weight) / 100
+    return { id: d.id, have, exact, n: Math.min(Math.floor(exact), have) }
+  })
+  let left = total - rows.reduce((n, r) => n + r.n, 0)
+  while (left > 0) {
+    const open = rows.filter((r) => r.n < r.have)
+    open.sort((a, b) => (b.exact - b.n) - (a.exact - a.n))
+    open[0].n += 1
+    left -= 1
+  }
+  return Object.fromEntries(rows.map((r) => [r.id, r.n]))
+}
+
+export function buildMock(questions, random = Math.random, size = EXAM.questions) {
+  const want = shares(questions, size)
+  const picked = DOMAINS.flatMap((d) =>
+    shuffle(questions.filter((q) => skillById[q.skill].domain === d.id), random).slice(0, want[d.id]))
+  return shuffle(picked, random)
 }
 
 // picks: { [questionId]: index of the option as shown }
