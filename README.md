@@ -10,7 +10,7 @@ An unofficial, visual study guide for the Claude Certified Architect – Profess
 
 <br>
 
-<a href="https://pkusch.github.io/blueprint/"><img src="docs/screens/home-4.png" alt="Blueprint's start page: the three steps, Learn, Study and Drill" width="900"></a>
+<a href="https://pkusch.github.io/blueprint/"><img src="docs/screens/home-5.png" alt="Blueprint's start page: the three steps, Learn, Study and Drill" width="900"></a>
 
 </div>
 
@@ -59,9 +59,9 @@ All seven areas of the exam on one page, each as wide as its share of the marks,
 
 78 practice questions, two for every skill in the guide. Each one explains why the right answer wins and what is wrong with the others, links to the idea behind it, and questions you miss come back first. You can practise only the ones you got wrong, answer from the keyboard, or clear your answers and start again. The timed mock exam is the size of the real one: 70 questions in 120 minutes. It draws them from the 78 and gives each area its share of the marks. You see no answers until you hand in, then it shows your score by area and lets you practise what you got wrong.
 
-<p align="center"><img src="docs/screens/practice-4.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
+<p align="center"><img src="docs/screens/practice-5.png" alt="A practice question answered, with the right answer in green and the explanation" width="820"><br><sub>Every answer explained</sub></p>
 
-<p align="center"><img src="docs/screens/mock-4.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam, the same length as the real one</sub></p>
+<p align="center"><img src="docs/screens/mock-5.png" alt="The timed mock exam with the clock running" width="820"><br><sub>Timed mock exam, the same length as the real one</sub></p>
 
 ## Where the facts come from
 
