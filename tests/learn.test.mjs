@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { CONCEPTS, PARTS, ideaForSkill } from '../src/data/concepts.js'
 import { DOMAINS, SKILLS, skillById } from '../src/data/exam.js'
 import { QUESTIONS } from '../src/data/questions.js'
-import { timeLimit, scoreMock, buildMock, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
+import { timeLimit, scoreMock, buildMock, loadLast, saveLast, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
 import { SOURCE_NAMES } from '../src/data/sources.js'
 import { fromHash } from '../src/address.js'
 import { arrange } from '../src/arrange.js'
@@ -80,6 +80,20 @@ test('mock exam gives each area its share of the marks, within one question', ()
 test('mock exam uses every question when there are fewer than it needs', () => {
   const few = QUESTIONS.slice(0, 9)
   assert.deepEqual(buildMock(few, dice()).map((q) => q.id).sort(), few.map((q) => q.id).sort())
+})
+
+test('a second mock exam repeats as few questions as the bank allows', () => {
+  const random = dice()
+  const first = buildMock(QUESTIONS, random)
+  const box = new Map()
+  const storage = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v) }
+  saveLast(first, storage)
+  const second = buildMock(QUESTIONS, random, 70, loadLast(storage))
+  assert.equal(second.length, 70)
+  const used = new Set(first.map((q) => q.id))
+  assert.equal(second.filter((q) => !used.has(q.id)).length, QUESTIONS.length - 70)
+  box.set('blueprint-last-mock-v1', '{broken')
+  assert.equal(loadLast(storage).size, 0)
 })
 
 test('mock exam scoring counts right, wrong and blank, per domain', () => {

@@ -39,11 +39,34 @@ export function shares(questions, size = EXAM.questions) {
   return Object.fromEntries(rows.map((r) => [r.id, r.n]))
 }
 
-export function buildMock(questions, random = Math.random, size = EXAM.questions) {
+// `last` holds the ids from the previous paper. Those questions are only used
+// again when an area has too few others.
+export function buildMock(questions, random = Math.random, size = EXAM.questions, last = new Set()) {
   const want = shares(questions, size)
   const picked = DOMAINS.flatMap((d) =>
-    shuffle(questions.filter((q) => skillById[q.skill].domain === d.id), random).slice(0, want[d.id]))
+    shuffle(questions.filter((q) => skillById[q.skill].domain === d.id), random)
+      .sort((a, b) => last.has(a.id) - last.has(b.id))
+      .slice(0, want[d.id]))
   return shuffle(picked, random)
+}
+
+const KEY = 'blueprint-last-mock-v1'
+
+export function loadLast(storage = globalThis.localStorage) {
+  try {
+    const raw = JSON.parse(storage?.getItem(KEY) || '[]')
+    return new Set(Array.isArray(raw) ? raw : [])
+  } catch {
+    return new Set()
+  }
+}
+
+export function saveLast(paper, storage = globalThis.localStorage) {
+  try {
+    storage?.setItem(KEY, JSON.stringify(paper.map((q) => q.id)))
+  } catch {
+    // Private browsing or a full disk: carry on without saving.
+  }
 }
 
 // picks: { [questionId]: index of the option as shown }

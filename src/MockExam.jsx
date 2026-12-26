@@ -3,7 +3,7 @@ import { QUESTIONS } from './data/questions.js'
 import { EXAM, skillById } from './data/exam.js'
 import { ideaForSkill } from './data/concepts.js'
 import { arrange } from './arrange.js'
-import { buildMock, scoreMock, timeLimit, clock } from './mock.js'
+import { buildMock, loadLast, saveLast, scoreMock, timeLimit, clock } from './mock.js'
 
 const size = Math.min(EXAM.questions, QUESTIONS.length)
 
@@ -28,13 +28,19 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   }
   useEffect(() => { if (paper && !result && left <= 0) finish() }) // time is up
 
+  const start = () => {
+    const p = buildMock(QUESTIONS, Math.random, size, loadLast())
+    saveLast(p)
+    setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setAt(0)
+  }
+
   if (!paper) {
     return (
       <section className="mock-start">
         <h3>Timed practice exam</h3>
-        <p>{size} questions in {Math.round(timeLimit(size) / 60)} minutes, the same as the real exam. They are drawn from all {QUESTIONS.length}, so each try is different, and each area gets its share of the marks.
+        <p>{size} questions in {Math.round(timeLimit(size) / 60)} minutes, the same as the real exam. They are drawn from all {QUESTIONS.length}, starting with ones that were not in your last mock exam, and each area gets its share of the marks.
           No answers are shown until you hand in, as on the day.</p>
-        <button type="button" onClick={() => { const p = buildMock(QUESTIONS); setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setAt(0) }}>Start the clock</button>
+        <button type="button" onClick={start}>Start the clock</button>
       </section>
     )
   }
