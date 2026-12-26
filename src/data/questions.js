@@ -1395,4 +1395,41 @@ export const QUESTIONS = [
     answer: 0,
     why: "Go through the three possible causes. The instructions are neutral and the test did its job, because it showed the gap. What is left is the data, which says almost nothing about villages. An instruction cannot supply facts that are missing. Leaving villages out of the test hides the gap again.",
   },
+  {
+    id: 'q-commitments-same', skill: 'commitments',
+    stem: "A draft contract says: \"The assistant will give the same answers for the next five years.\" What should the architect suggest in its place?",
+    options: [
+      "A promise to test each change of model and to tell the client before it happens.",
+      "The same promise for one year, because a model rarely changes in so short a time.",
+      "The same promise, with a copy of today's instructions attached to the contract.",
+      "A promise to use the newest model on the day that it comes out.",
+    ],
+    answer: 0,
+    why: "Models get retired, and answers can vary even when the model stays the same, so nobody can promise the same answers for years. What you can promise is how a change is handled. Fixing the instructions does not fix the model. Moving to a new model on its first day leaves no time to test it.",
+    source: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+  },
+  {
+    id: 'q-adr-thirty', skill: 'adr',
+    stem: "A decision record says: \"We chose this model because it is 94% accurate.\" The figure comes from 30 questions, all in English. A third of the customers write in French. Which revision is best?",
+    options: [
+      "Say how the 94% was measured, that French was not tested, and when it will be.",
+      "Change \"94% accurate\" to \"highly accurate\", so that nobody argues about the number.",
+      "Say that the model supports many languages, so French customers will be served equally well.",
+      "Remove the figure, and say that the team is confident in the choice.",
+    ],
+    answer: 0,
+    why: "The number is real, but it proves less than the sentence claims. Readers need to know how it was measured, what it leaves out and what happens next. Softer words hide the gap. A claim about French that nobody has tested makes it worse.",
+  },
+  {
+    id: 'q-handoff-drop', skill: 'handoff',
+    stem: "A runbook for the operations team says: \"If the quality of the answers drops, take action.\" What does it need before the team can use it?",
+    options: [
+      "Which score counts as a drop, how to measure it, what to do, and who does it.",
+      "A longer introduction that explains why quality matters to the company and to its customers.",
+      "A list of all the changes made to the instructions since the project began.",
+      "A note that asks the team to use its own judgement when something looks wrong.",
+    ],
+    answer: 0,
+    why: "Someone reading this at night cannot tell whether there is a problem or what to do about it. A useful step has a number, a way to check it, an action and a name. The introduction and the history do not help in that moment, and a call for good judgement repeats the sentence that is already there.",
+  },
 ]
