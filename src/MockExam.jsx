@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { QUESTIONS } from './data/questions.js'
 import { EXAM, skillById } from './data/exam.js'
 import { ideaForSkill } from './data/concepts.js'
-import { arrange } from './arrange.js'
+import { arrange, keyToOption } from './arrange.js'
 import { buildMock, loadLast, saveLast, scoreMock, timeLimit, clock } from './mock.js'
 
 const size = Math.min(EXAM.questions, QUESTIONS.length)
@@ -28,6 +28,20 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   }
   useEffect(() => { if (paper && !result && left <= 0) finish() }) // time is up
 
+  // A to D (or 1 to 4) picks an answer, and the arrow keys move between questions.
+  useEffect(() => {
+    if (!paper || result) return undefined
+    const press = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const i = keyToOption(e.key)
+      if (i >= 0) setPicks((p) => ({ ...p, [paper[at].id]: i }))
+      else if (e.key === 'ArrowRight') setAt(Math.min(at + 1, paper.length - 1))
+      else if (e.key === 'ArrowLeft') setAt(Math.max(at - 1, 0))
+    }
+    window.addEventListener('keydown', press)
+    return () => window.removeEventListener('keydown', press)
+  }, [paper, result, at])
+
   const start = () => {
     const p = buildMock(QUESTIONS, Math.random, size, loadLast())
     saveLast(p)
@@ -39,7 +53,7 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
       <section className="mock-start">
         <h3>Timed practice exam</h3>
         <p>{size} questions in {Math.round(timeLimit(size) / 60)} minutes, the same as the real exam. They are drawn from all {QUESTIONS.length}, starting with ones that were not in your last mock exam, and each area gets its share of the marks.
-          No answers are shown until you hand in, as on the day.</p>
+          No answers are shown until you hand in, as on the day. On a keyboard, press A to D to answer and the arrow keys to move.</p>
         <button type="button" onClick={start}>Start the clock</button>
       </section>
     )
