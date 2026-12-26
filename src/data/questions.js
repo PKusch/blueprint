@@ -984,4 +984,40 @@ export const QUESTIONS = [
     why: "A rule that everyone must follow belongs in managed settings, which the company sets and staff cannot change. A message only asks. A list that each team can edit is not a limit. A yearly check leaves an unsafe plugin in place for months. The docs suggest also switching off plugins loaded straight from a folder or a link.",
     source: 'https://code.claude.com/docs/en/plugins/org',
   },
+  {
+    id: 'q-delegation-leaflets', skill: 'delegation',
+    stem: "A charity wants Claude to translate its leaflets into 12 languages. Some advertise events. Others explain how to take a medicine safely. How should the work be split?",
+    options: [
+      "Claude translates them all, and a fluent speaker checks the medicine leaflets before they go out.",
+      "Claude translates them all, and they go out at once, because translation is something it does well.",
+      "People translate them all, because one wrong word in any leaflet could embarrass the charity.",
+      "Claude translates the medicine leaflets, and people translate the event ones.",
+    ],
+    answer: 0,
+    why: "The task is the same, but the stakes are not. A clumsy line about an event does little harm, and a wrong dose can hurt someone. So Claude does the drafting, and a person's time goes where a mistake is serious. The other splits either check nothing, or spend people on the low-risk leaflets.",
+  },
+  {
+    id: 'q-e2e-feedback', skill: 'e2e',
+    stem: "Under every answer, an assistant asks \"Was this helpful?\" The clicks have been saved for six months. The same wrong answers still appear every week. What is missing from the design?",
+    options: [
+      "Someone who reads the bad ones, fixes the cause and adds them to the tests.",
+      "A scale of one to ten in place of the two buttons, so that the clicks say more about each answer.",
+      "A more capable model, which would make so few mistakes that feedback was no longer needed.",
+      "A bigger button.",
+    ],
+    answer: 0,
+    why: "A whole design includes how it gets better. Here the feedback is collected and then goes nowhere. A finer scale collects more of what nobody reads. A better model would still make some mistakes, and nobody would act on those either.",
+  },
+  {
+    id: 'q-pattern-folders', skill: 'pattern',
+    stem: "An office wants each incoming email put into one of six folders. A supplier offers an agent with five tools that plans its own steps. What would you choose?",
+    options: [
+      "One call to Claude for each email, with the six folders described.",
+      "The agent, because it can handle new kinds of email that nobody has thought of yet.",
+      "A lead agent with six helpers, one for each folder, that vote on where the email belongs.",
+      "The agent, but with a person who approves every step that it plans.",
+    ],
+    answer: 0,
+    why: "There is one decision to make and nothing to look up, so there are no steps to plan. Start with the simplest design that does the job. An agent, or a group of them, costs more, takes longer and brings more ways to go wrong.",
+  },
 ]
