@@ -1156,4 +1156,53 @@ export const QUESTIONS = [
     why: "Short waits deal with a brief problem, and a backup deals with a long one. The backup must be tested before the day it is needed, or one problem turns into two. Sending again without a pause adds to the crowd. An error message is honest, but customers get no reply.",
     source: 'https://platform.claude.com/docs/en/api/errors',
   },
+  {
+    id: 'q-coverage-bill', skill: 'coverage',
+    stem: "A new prompt passed its tests for accuracy, safety and speed. After a month, the bill is three times what was planned, because the answers are much longer than before. What should the tests have included?",
+    options: [
+      "The cost of each answer, with a limit that a new prompt must stay under.",
+      "A larger number of accuracy questions, so that the score could be trusted more.",
+      "A survey that asks customers whether they are happy with the new answers.",
+      "A second look at safety.",
+    ],
+    answer: 0,
+    why: "Cost can be measured before launch like anything else: count what goes in and what comes out for each test case. The tests looked at three things and the problem was in a fourth. Doing more of the same three would not have shown it.",
+  },
+  {
+    id: 'q-derive-callback', skill: 'derive',
+    stem: "A phone company adds an assistant so that fewer customers need to call. The team plans to judge it by how friendly its answers sound. What would be a better measure of success?",
+    options: [
+      "The share of customers whose problem was solved without a call.",
+      "The number of answers it gives in a day, because a busy assistant is clearly a useful one.",
+      "How closely its answers match the style guide, as scored by the marketing team each week.",
+      "The length of each conversation, because customers who stay longer must be enjoying it.",
+    ],
+    answer: 0,
+    why: "Start from what the business wanted: fewer calls because problems are solved. A friendly answer that solves nothing still ends in a call. Many answers, or long conversations, can mean that people are not getting what they need.",
+    source: 'https://platform.claude.com/docs/en/test-and-evaluate/develop-tests',
+  },
+  {
+    id: 'q-judge-own', skill: 'judge',
+    stem: "A team compares answers from two models. The AI grader is one of those two models, and it prefers its own answers 70% of the time. Human reviewers see no difference. What should change?",
+    options: [
+      "Use a different model as the grader, and check it against the human reviewers.",
+      "Accept the result, because a model knows best what makes an answer good.",
+      "Let each model grade its own answers, and then compare the two average scores.",
+      "Ask the grader to be fair, and run the same comparison again.",
+    ],
+    answer: 0,
+    why: "A model can lean towards answers written in its own style. A grader that wrote neither set has no side to take, and people confirm that it is sound. Letting both models mark their own work doubles the problem. A request to be fair may help a little, but it leaves the cause in place.",
+  },
+  {
+    id: 'q-experiment-days', skill: 'experiment',
+    stem: "Prompt A answered Monday's customer questions and scored 78%. Prompt B answered Tuesday's and scored 85%. The team says that B is better. What is wrong with that?",
+    options: [
+      "The questions were different, so give both prompts the same ones and compare again.",
+      "Nothing, because a gap of seven points is too large to have come about by chance.",
+      "The scores are too low, so neither prompt should be compared until both reach 90%.",
+      "Tuesday is a busier day, so B should be given some extra points for that.",
+    ],
+    answer: 0,
+    why: "Tuesday's questions may simply have been easier. With the same questions for both, the prompt is the only thing that differs. A large gap does not help when two things changed at once.",
+  },
 ]
