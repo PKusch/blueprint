@@ -16,7 +16,7 @@ export default function ExamFacts() {
     ['Where', 'Online with someone watching through your webcam, or at a Pearson test center. You choose when you book.'],
     ['Changing the date', 'Online exams: up to one hour before. Test centers: up to 48 hours before. After that you lose the fee.'],
     ['What to bring', 'A valid photo ID issued by a government. The name on it must match your registration exactly.'],
-    ['What to leave out', 'Phones, smart watches, smart glasses, headphones and study notes. At home, clear your desk and unplug extra screens.'],
+    ['What to leave out', 'Phones, smart watches, smart glasses, headphones and study notes. At home, clear your desk of these and of extra screens.'],
     ['If you need adjustments', 'Ask Pearson and wait for a yes before you book a date.'],
     ['Your result', 'Pass or fail, a score from 100 to 1,000, and the percentage you got right in each area.'],
   ]
