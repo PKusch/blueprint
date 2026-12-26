@@ -1020,4 +1020,41 @@ export const QUESTIONS = [
     answer: 0,
     why: "There is one decision to make and nothing to look up, so there are no steps to plan. Start with the simplest design that does the job. An agent, or a group of them, costs more, takes longer and brings more ways to go wrong.",
   },
+  {
+    id: 'q-orchestrator-briefs', skill: 'orchestrator',
+    stem: "A lead agent tells three helper agents to \"research the electric bike market\". All three come back with nearly the same facts, and nobody looked at prices. What is the best fix?",
+    options: [
+      "Give each helper its own question, and say what it should bring back.",
+      "Add three more helpers, so that there is a better chance that one of them looks at prices.",
+      "Let the lead agent remove the repeated facts before it writes the final report.",
+      "Give the helpers a more capable model, so that each one thinks of a different angle.",
+    ],
+    answer: 0,
+    why: "The helpers did what they were told; the brief was the same for all and too vague. Clear, separate questions stop the overlap and the gap. More helpers with the same brief repeat the same work. Removing repeats tidies the report and still leaves out the prices.",
+  },
+  {
+    id: 'q-value-twopercent', skill: 'value',
+    stem: "An assistant gives 20,000 answers a month. Option A gets 96% right and costs £9,000 a month. Option B gets 94% right and costs £2,000. Each wrong answer costs £5 of staff time to put right. The agreement asks for at least 90%. Which one?",
+    options: [
+      "Option B, because the extra 2% saves £2,000 and costs £7,000.",
+      "Option A, because a higher score is always worth paying for when customers see the answers.",
+      "Option A, because 2% of 20,000 answers is too many mistakes to accept at any price.",
+      "Neither, until an option reaches 100%.",
+    ],
+    answer: 0,
+    why: "Both meet the agreement, so compare the money. Two percent of 20,000 is 400 answers, and at £5 each that is £2,000 a month. Option A charges £7,000 more to save it. If a wrong answer cost far more, say £50, the sum would come out the other way.",
+  },
+  {
+    id: 'q-surface-hosted', skill: 'surface',
+    stem: "A small team wants an agent that works on its own for hours at a time. It has nobody to look after servers, and no special rules on where its data is kept. Which choice fits, and what does the team give up?",
+    options: [
+      "Claude Managed Agents. The team gives up some fine control over how the agent runs.",
+      "The Messages API with a loop of its own. The team gives up nothing, because the API is simpler.",
+      "Claude Managed Agents. The team gives up nothing, because Anthropic takes care of everything.",
+      "A server in the team's own office. The team gives up a little speed.",
+    ],
+    answer: 0,
+    why: "The deciding fact is that nobody can look after servers, and Managed Agents runs the agent for you. The docs suggest it for long-running work, and the Messages API for fine control. Every choice gives something up, so be wary of an answer that says otherwise.",
+    source: 'https://platform.claude.com/docs/en/managed-agents/overview',
+  },
 ]
