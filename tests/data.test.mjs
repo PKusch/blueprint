@@ -49,14 +49,9 @@ test('every domain has at least three practice questions', () => {
   }
 })
 
-test('every skill in the guide has at least two practice questions', () => {
+test('every skill in the guide has at least three practice questions', () => {
   const count = (id) => QUESTIONS.filter((q) => q.skill === id).length
-  assert.deepEqual(SKILLS.filter((s) => count(s.id) < 2).map((s) => s.id), [])
-})
-
-test('the three areas with the most marks have three questions for every skill', () => {
-  const count = (id) => QUESTIONS.filter((q) => q.skill === id).length
-  assert.deepEqual(SKILLS.filter((s) => [1, 3, 4].includes(s.domain) && count(s.id) < 3).map((s) => s.id), [])
+  assert.deepEqual(SKILLS.filter((s) => count(s.id) < 3).map((s) => s.id), [])
 })
 
 test('the right answer is not given away by its length', () => {

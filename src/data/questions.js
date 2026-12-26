@@ -1432,4 +1432,42 @@ export const QUESTIONS = [
     answer: 0,
     why: "Someone reading this at night cannot tell whether there is a problem or what to do about it. A useful step has a number, a way to check it, an action and a name. The introduction and the history do not help in that moment, and a call for good judgement repeats the sentence that is already there.",
   },
+  {
+    id: 'q-sdk-hook', skill: 'sdkconfig',
+    stem: "A team's instructions to Claude Code say: \"Always run the format check after you change a file.\" It usually does, but sometimes it forgets. The check must run every time. What should the team do?",
+    options: [
+      "Set it up as a hook, which runs after every change whatever Claude decides.",
+      "Repeat the sentence at the top and at the bottom of the instructions, in capital letters.",
+      "Move to a more capable model, because it will remember its instructions for longer.",
+      "Ask each developer to run the check by hand at the end of the day.",
+    ],
+    answer: 0,
+    why: "An instruction leaves the choice with Claude. The docs say that a hook makes an action always happen, and does not rely on the model choosing to do it. Repeating the sentence or using a stronger model makes forgetting rarer and not impossible. People forget as well.",
+    source: 'https://code.claude.com/docs/en/hooks-guide',
+  },
+  {
+    id: 'q-accountability-outage', skill: 'accountability',
+    stem: "A shop's website was down for an hour because of a change that Claude wrote. In the review meeting, someone says: \"Nobody is to blame, the AI wrote it.\" What is the right response?",
+    options: [
+      "The person who approved the change owns it, and the team looks at why the review missed the fault.",
+      "The team stops using Claude for code, because a person would never have made this mistake.",
+      "Claude is asked to explain the fault, and its explanation is filed as the result of the meeting.",
+      "Nobody follows it up, because the website is working again and the same fault is unlikely.",
+    ],
+    answer: 0,
+    why: "Claude can write code, but it cannot answer for it. The person who approved the change does, as with a colleague's code. That is not about blame: the useful question is how the fault got through the review, and what would catch it next time. People make such mistakes too, so banning the tool does not answer it.",
+  },
+  {
+    id: 'q-packaging-update', skill: 'packaging',
+    stem: "Thirty teams use a company plugin for Claude Code. It turns out that one of its checks has a mistake. How should the fix reach all thirty teams?",
+    options: [
+      "Fix it once in the company's catalogue, and let the teams receive the new version from there.",
+      "Send the corrected file to all thirty teams, and ask each one to replace its own copy.",
+      "Ask each team to correct the mistake itself, because each one knows its own setup best.",
+      "Leave the old plugin as it is, and publish the fix as a second plugin with a new name.",
+    ],
+    answer: 0,
+    why: "One shared source, with updates that come from it, is the main reason to use a plugin. Files sent around, or thirty separate repairs, end in thirty versions, and nobody knows who is still on the old one. With a second plugin, the faulty check keeps running wherever the first one is still installed.",
+    source: 'https://code.claude.com/docs/en/plugins',
+  },
 ]
