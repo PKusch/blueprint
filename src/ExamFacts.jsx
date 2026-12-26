@@ -12,6 +12,14 @@ export default function ExamFacts() {
     ['Lasts', `${EXAM.validMonths} months. Renewing on time is a free online check.`],
     ['If you fail', `Wait ${EXAM.retakeWaitDays.join(', then ')} days after each failed attempt. At most ${EXAM.maxAttemptsPerYear} attempts in any twelve months.`],
   ]
+  const day = [
+    ['Where', 'Online with someone watching through your webcam, or at a Pearson test center. You choose when you book.'],
+    ['Changing the date', 'Online exams: up to one hour before. Test centers: up to 48 hours before. After that you lose the fee.'],
+    ['What to bring', 'A valid photo ID issued by a government. The name on it must match your registration exactly.'],
+    ['What to leave out', 'Phones, smart watches, smart glasses, headphones and study notes. At home, clear your desk and unplug extra screens.'],
+    ['If you need adjustments', 'Ask Pearson and wait for a yes before you book a date.'],
+    ['Your result', 'Pass or fail, a score from 100 to 1,000, and the percentage you got right in each area.'],
+  ]
   return (
     <section aria-labelledby="facts-title">
       <h2 id="facts-title">The exam at a glance</h2>
@@ -21,6 +29,12 @@ export default function ExamFacts() {
       </p>
       <dl className="facts">
         {rows.map(([k, v]) => (
+          <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+      <h3>On the day</h3>
+      <dl className="facts">
+        {day.map(([k, v]) => (
           <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
         ))}
       </dl>
