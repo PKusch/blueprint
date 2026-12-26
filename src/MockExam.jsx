@@ -15,6 +15,7 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   const [left, setLeft] = useState(0)
   const [asking, setAsking] = useState(false) // true while we ask about blank or marked questions
   const [result, setResult] = useState(null)
+  const [onlyMissed, setOnlyMissed] = useState(false)
   const [scores, setScores] = useState(() => loadScores())
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   const start = () => {
     const p = buildMock(QUESTIONS, Math.random, size, loadLast())
     saveLast(p)
-    setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setMarked(new Set()); setAsking(false); setAt(0)
+    setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setMarked(new Set()); setAsking(false); setOnlyMissed(false); setAt(0)
   }
 
   if (!paper) {
@@ -89,12 +90,16 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
           <div className="actions"><button type="button" onClick={onPractise}>Practise the ones you got wrong</button></div>
         )}
         <h4>Review</h4>
+        {result.correct > 0 && result.correct < result.total && (
+          <label className="filter"><input type="checkbox" checked={onlyMissed} onChange={(e) => setOnlyMissed(e.target.checked)} /> Show only wrong and blank answers</label>
+        )}
         <ol className="review">
-          {paper.map((q) => {
+          {paper.map((q, i) => {
             const r = result.results.find((x) => x.id === q.id)
+            if (onlyMissed && r.ok) return null
             const shown = arrange(q)
             return (
-              <li key={q.id} className={r.ok ? 'ok' : 'miss'}>
+              <li key={q.id} value={i + 1} className={r.ok ? 'ok' : 'miss'}>
                 <p><strong>{r.ok ? '✓' : r.answered ? '✗' : '—'}</strong> {q.stem}</p>
                 {!r.ok && <p className="muted">Right answer: {shown.options[shown.answer]}</p>}
                 {!r.ok && <p className="muted">{q.why} <button type="button" className="link" onClick={() => onIdea(ideaForSkill(q.skill).id)}>Read the idea: {ideaForSkill(q.skill).title}</button></p>}
