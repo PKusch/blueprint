@@ -1282,4 +1282,43 @@ export const QUESTIONS = [
     why: "Another program reads the answer, so its shape has to be right every time. Structured outputs are made for that, and the docs say fields can go missing even with careful prompting. More examples and more thinking cost more on every email and still leave it to chance. A person checking everything removes most of the benefit.",
     source: 'https://platform.claude.com/docs/en/build-with-claude/structured-outputs',
   },
+  {
+    id: 'q-tokens-record', skill: 'tokens',
+    stem: "To answer \"Where is my order?\", an assistant looks up the customer's record. The lookup returns 200 fields, and the answer needs three of them. This happens 30,000 times a day. What should change?",
+    options: [
+      "Have the lookup return only the fields that the task needs.",
+      "Tell Claude in its instructions to ignore the 197 fields that it does not need.",
+      "Summarise the record with a second call to Claude before the first one reads it.",
+      "Look up the record only for every other customer.",
+    ],
+    answer: 0,
+    why: "Everything a tool returns is paid for as text that Claude reads. Trim it before it gets there, and no useful information is lost. Telling Claude to ignore the rest still pays for it. A second call reads all 200 fields too, and adds its own cost.",
+    source: 'https://platform.claude.com/docs/en/build-with-claude/context-windows',
+  },
+  {
+    id: 'q-cache-twenty', skill: 'cache',
+    stem: "An assistant sends the same long manual first in every request, exactly as it should. Requests arrive about every 20 minutes, and the cache is almost never used. The cache is on its normal setting of 5 minutes. What should change?",
+    options: [
+      "Use the one-hour setting, so that the manual is still there when the next request comes.",
+      "Move the manual to the end of the request, so that it is the last thing Claude reads.",
+      "Send the manual twice in each request, so that the second copy can come from the cache.",
+      "Turn caching off, because it does not work with long documents.",
+    ],
+    answer: 0,
+    why: "The order is right; the timing is not. After 5 minutes without use the cached copy is gone, so each request pays in full again. The one-hour setting costs more to write, and every use after that is cheap and starts the hour again. Moving the manual to the end would put it behind the part that changes.",
+    source: 'https://platform.claude.com/docs/en/build-with-claude/prompt-caching',
+  },
+  {
+    id: 'q-lifecycle-weeks', skill: 'lifecycle',
+    stem: "An agent helps with a project that lasts six weeks. Each morning it starts a new session and knows nothing about the day before, so the team explains everything again. What helps most?",
+    options: [
+      "Let it keep notes in files that it reads at the start and updates at the end of each day.",
+      "Keep one session open for the full six weeks, so that nothing ever has to be explained again.",
+      "Paste the full text of all earlier sessions into the first message every morning.",
+      "Set the thinking effort to its highest level at the start of each day.",
+    ],
+    answer: 0,
+    why: "Notes outside the conversation (the docs call it the memory tool) carry the important points from one session to the next. A six-week session, or pasting in all the old ones, fills the context with things that no longer matter. More thinking cannot bring back something that Claude was never given.",
+    source: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool',
+  },
 ]
