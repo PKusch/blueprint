@@ -13,6 +13,7 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   const [marked, setMarked] = useState(new Set()) // questions to come back to
   const [at, setAt] = useState(0)
   const [left, setLeft] = useState(0)
+  const [asking, setAsking] = useState(false) // true while we ask about blank or marked questions
   const [result, setResult] = useState(null)
 
   useEffect(() => {
@@ -46,7 +47,7 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   const start = () => {
     const p = buildMock(QUESTIONS, Math.random, size, loadLast())
     saveLast(p)
-    setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setMarked(new Set()); setAt(0)
+    setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setMarked(new Set()); setAsking(false); setAt(0)
   }
 
   if (!paper) {
@@ -101,6 +102,8 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
     if (!next.delete(id)) next.add(id)
     return next
   })
+  const blank = paper.filter((x) => picks[x.id] === undefined)
+  const handIn = () => { if (blank.length || marked.size) setAsking(true); else finish() }
   const q = paper[at]
   const shown = arrange(q)
   return (
@@ -123,10 +126,16 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
         <button type="button" className="secondary" disabled={at === 0} onClick={() => setAt(at - 1)}>Back</button>
         {at < paper.length - 1
           ? <button type="button" onClick={() => setAt(at + 1)}>Next</button>
-          : <button type="button" onClick={finish}>Hand in</button>}
+          : <button type="button" onClick={handIn}>Hand in</button>}
         <button type="button" className="secondary" aria-pressed={marked.has(q.id)} onClick={() => toggleMark(q.id)}>{marked.has(q.id) ? 'Remove the mark' : 'Mark to come back'}</button>
-        {at < paper.length - 1 && <button type="button" className="secondary" onClick={finish}>Hand in now</button>}
+        {at < paper.length - 1 && <button type="button" className="secondary" onClick={handIn}>Hand in now</button>}
       </div>
+      {asking && (
+        <p role="alert">Not answered: {blank.length}. Marked to come back: {marked.size}.{' '}
+          <button type="button" className="link" onClick={finish}>Hand in anyway</button>{' '}
+          <button type="button" className="link" onClick={() => { const first = paper.findIndex((x) => picks[x.id] === undefined || marked.has(x.id)); if (first >= 0) setAt(first); setAsking(false) }}>Go to the first one</button>
+        </p>
+      )}
       <nav className="jump" aria-label="Jump to a question">
         {paper.map((x, i) => (
           <button key={x.id} type="button" aria-current={i === at ? 'true' : undefined} className={`${picks[x.id] !== undefined ? 'done' : ''} ${marked.has(x.id) ? 'marked' : ''}`} aria-label={`Question ${i + 1}${picks[x.id] !== undefined ? ', answered' : ''}${marked.has(x.id) ? ', marked' : ''}`} onClick={() => setAt(i)}>{i + 1}</button>
