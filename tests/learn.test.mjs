@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { CONCEPTS, PARTS, ideaForSkill } from '../src/data/concepts.js'
 import { DOMAINS, SKILLS, skillById } from '../src/data/exam.js'
 import { QUESTIONS } from '../src/data/questions.js'
-import { timeLimit, scoreMock, buildMock, loadLast, saveLast, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
+import { timeLimit, scoreMock, buildMock, loadLast, saveLast, loadScores, addScore, clock, SECONDS_PER_QUESTION } from '../src/mock.js'
 import { SOURCE_NAMES } from '../src/data/sources.js'
 import { fromHash } from '../src/address.js'
 import { arrange } from '../src/arrange.js'
@@ -94,6 +94,17 @@ test('a second mock exam repeats as few questions as the bank allows', () => {
   assert.equal(second.filter((q) => !used.has(q.id)).length, QUESTIONS.length - 70)
   box.set('blueprint-last-mock-v1', '{broken')
   assert.equal(loadLast(storage).size, 0)
+})
+
+test('past mock scores keep the newest five and ignore damaged ones', () => {
+  const box = new Map()
+  const storage = { getItem: (k) => box.get(k) ?? null, setItem: (k, v) => box.set(k, v) }
+  for (let i = 1; i <= 7; i++) addScore({ correct: i, total: 70 }, `2026-12-0${i}`, storage)
+  assert.deepEqual(loadScores(storage).map((s) => s.correct), [7, 6, 5, 4, 3])
+  box.set('blueprint-mock-scores-v1', JSON.stringify([null, { date: 'x', correct: 1, total: 70 }, { date: '2026-12-01', correct: 80, total: 70 }]))
+  assert.deepEqual(loadScores(storage), [])
+  box.set('blueprint-mock-scores-v1', '{broken')
+  assert.deepEqual(loadScores(storage), [])
 })
 
 test('mock exam scoring counts right, wrong and blank, per domain', () => {

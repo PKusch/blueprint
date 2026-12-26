@@ -69,6 +69,30 @@ export function saveLast(paper, storage = globalThis.localStorage) {
   }
 }
 
+const SCORES = 'blueprint-mock-scores-v1'
+
+// The last five mock exams, newest first: { date, correct, total }.
+export function loadScores(storage = globalThis.localStorage) {
+  try {
+    const raw = JSON.parse(storage?.getItem(SCORES) || '[]')
+    const ok = (s) => s && /^\d{4}-\d{2}-\d{2}$/.test(s.date) && Number.isInteger(s.correct) && Number.isInteger(s.total)
+      && s.correct >= 0 && s.total > 0 && s.correct <= s.total
+    return Array.isArray(raw) ? raw.filter(ok).slice(0, 5) : []
+  } catch {
+    return []
+  }
+}
+
+export function addScore({ correct, total }, date, storage = globalThis.localStorage) {
+  const scores = [{ date, correct, total }, ...loadScores(storage)].slice(0, 5)
+  try {
+    storage?.setItem(SCORES, JSON.stringify(scores))
+  } catch {
+    // Private browsing or a full disk: carry on without saving.
+  }
+  return scores
+}
+
 // picks: { [questionId]: index of the option as shown }
 export function scoreMock(questions, picks) {
   const byDomain = DOMAINS.map((d) => ({ domain: d.id, name: d.plain, correct: 0, total: 0 }))

@@ -3,7 +3,7 @@ import { QUESTIONS } from './data/questions.js'
 import { EXAM, skillById } from './data/exam.js'
 import { ideaForSkill } from './data/concepts.js'
 import { arrange, keyToOption } from './arrange.js'
-import { buildMock, loadLast, saveLast, scoreMock, timeLimit, clock } from './mock.js'
+import { buildMock, loadLast, saveLast, loadScores, addScore, scoreMock, timeLimit, clock } from './mock.js'
 
 const size = Math.min(EXAM.questions, QUESTIONS.length)
 
@@ -15,6 +15,7 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   const [left, setLeft] = useState(0)
   const [asking, setAsking] = useState(false) // true while we ask about blank or marked questions
   const [result, setResult] = useState(null)
+  const [scores, setScores] = useState(() => loadScores())
 
   useEffect(() => {
     if (!paper || result) return undefined
@@ -25,6 +26,7 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   const finish = () => {
     const r = scoreMock(paper, picks)
     setResult(r)
+    setScores(addScore(r, new Date().toLocaleDateString('sv'))) // sv writes 2026-12-26, in local time
     // Only answered questions count towards progress; a blank is not a wrong answer.
     onFinish(r.results.filter((x) => x.answered).map((x) => [x.id, x.ok]))
   }
@@ -57,6 +59,14 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
         <p>{size} questions in {Math.round(timeLimit(size) / 60)} minutes, the same as the real exam. They are drawn from all {QUESTIONS.length}, starting with ones that were not in your last mock exam, and each area gets its share of the marks.
           No answers are shown until you hand in, as on the day. On a keyboard, press A to D to answer and the arrow keys to move.</p>
         <button type="button" onClick={start}>Start the clock</button>
+        {scores.length > 0 && (
+          <>
+            <h4>Your last {scores.length === 1 ? 'try' : `${scores.length} tries`}</h4>
+            <ul className="past">
+              {scores.map((s, i) => <li key={i}>{new Date(`${s.date}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}: {s.correct} of {s.total} ({Math.round((s.correct / s.total) * 100)}%)</li>)}
+            </ul>
+          </>
+        )}
       </section>
     )
   }
