@@ -1243,4 +1243,43 @@ export const QUESTIONS = [
     why: "Once a model is retired, requests to it fail, and that includes the jobs nobody remembers. The docs describe how to check which models your account still uses. Do that when the retirement is announced, and not on the day.",
     source: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
   },
+  {
+    id: 'q-tier-split', skill: 'tier',
+    stem: "Nine in ten questions to an assistant are simple, and the small model gets them right. One in ten is hard, and only the large model passes the tests on those. Using the large model for everything is over budget. What fits best?",
+    options: [
+      "Send the simple questions to the small model and the hard ones to the large one, and test the sorting.",
+      "Use the small model for everything, because nine out of ten is a good result for the price.",
+      "Use the large model for everything, and ask for a bigger budget once people see how good it is.",
+      "Use a middle model for everything, because it is a fair compromise between the two.",
+    ],
+    answer: 0,
+    why: "The two kinds of question have different needs, so one model does not have to serve both. The sorting step must be tested too, because a hard question sent to the small model gets a poor answer. Nobody has tested the middle model on the hard questions, so choosing it is a guess.",
+    source: 'https://platform.claude.com/docs/en/about-claude/models/choosing-a-model',
+  },
+  {
+    id: 'q-sysprompt-reason', skill: 'sysprompt',
+    stem: "An assistant for delivery drivers was told: \"Never write more than 40 words.\" It obeys, but it often leaves out the door code to fit. What is the best change to the instructions?",
+    options: [
+      "Explain that drivers read it on a small screen, and list what must always be included.",
+      "Raise the limit to 400 words, so that there is always enough room for everything.",
+      "Write the rule in capital letters, so that Claude can see how important it is.",
+      "Add a second rule that says answers must be complete.",
+    ],
+    answer: 0,
+    why: "Claude followed the rule but did not know what it was for, so it could not tell what mattered. The docs say that giving the reason behind an instruction helps Claude give better answers. A long answer does not suit a small screen. Asking for complete answers, next to a tight limit, leaves Claude to guess which one wins.",
+    source: 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices',
+  },
+  {
+    id: 'q-technique-fields', skill: 'technique',
+    stem: "Claude reads order emails and passes the details to a stock program. About one time in a hundred a field is missing, and the program stops. The prompt already has clear instructions and good examples. What should be tried next?",
+    options: [
+      "Use structured outputs, which hold each answer to a set list of fields.",
+      "Add ten more examples, so that Claude has seen every kind of order email.",
+      "Ask Claude to think for longer about each email before it answers.",
+      "Have a person read every order before it reaches the stock program.",
+    ],
+    answer: 0,
+    why: "Another program reads the answer, so its shape has to be right every time. Structured outputs are made for that, and the docs say fields can go missing even with careful prompting. More examples and more thinking cost more on every email and still leave it to chance. A person checking everything removes most of the benefit.",
+    source: 'https://platform.claude.com/docs/en/build-with-claude/structured-outputs',
+  },
 ]
