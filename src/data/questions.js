@@ -1057,4 +1057,53 @@ export const QUESTIONS = [
     why: "The deciding fact is that nobody can look after servers, and Managed Agents runs the agent for you. The docs suggest it for long-running work, and the Messages API for fine control. Every choice gives something up, so be wary of an answer that says otherwise.",
     source: 'https://platform.claude.com/docs/en/managed-agents/overview',
   },
+  {
+    id: 'q-leastpriv-helpers', skill: 'leastpriv',
+    stem: "A lead agent can search files, send payments and change customer records. It starts helper agents that only need to search. Each helper is given the same tools as the lead. What should change?",
+    options: [
+      "Give the helpers the search tool and nothing else.",
+      "Tell the helpers in their instructions that payments and customer records are not part of their job.",
+      "Leave it, because the lead agent is in charge and checks what the helpers send back.",
+      "Give the helpers more tools, so that they do not have to ask the lead for help.",
+    ],
+    answer: 0,
+    why: "Each agent should have what its own job needs, and a helper does not need everything its lead has. An instruction does not take the access away. The lead sees what a helper sends back, but a payment would already have gone out by then.",
+  },
+  {
+    id: 'q-auth-document', skill: 'auth',
+    stem: "Someone finds the company's Claude API key in a shared document that 300 people can open. It was pasted there six months ago and still works. What should happen first?",
+    options: [
+      "Cancel the key and make a new one, kept in a proper store for secrets.",
+      "Delete the document, so that nobody else can copy the key from it.",
+      "Ask the 300 people whether any of them has used the key or passed it on to somebody.",
+      "Write a policy that says keys must not be pasted into documents, and send it to all staff.",
+    ],
+    answer: 0,
+    why: "The key may have been copied at any time in six months, so it can no longer be trusted. Cancelling it makes every copy useless. Deleting the document leaves the copies working. Asking around and writing a policy are sensible later, but the door is still open while you do them.",
+    source: 'https://platform.claude.com/docs/en/manage-claude/api-keys',
+  },
+  {
+    id: 'q-binding-eighth', skill: 'binding',
+    stem: "An assistant answers in two seconds and may take five. Many answers are wrong. The log shows that the search does find the right page, but usually in about eighth place, and only the top three pages are passed to Claude. What should be tried first?",
+    options: [
+      "Pass on the top ten pages, and test whether the answers improve within the five seconds.",
+      "Move to the most capable model, which can work out what the missing page would have said.",
+      "Cache the instructions, so that every answer arrives a little sooner than it does now.",
+      "Pass on only the top page, so that Claude is not distracted by the other two.",
+    ],
+    answer: 0,
+    why: "Claude never sees the right page, so nothing after the search can put that right. There are three seconds to spare, and passing on more pages uses them where the problem is. A stronger model would be guessing. Caching helps with speed, which is not what is short.",
+  },
+  {
+    id: 'q-monitoring-loop', skill: 'monitoring',
+    stem: "Over a weekend, an agent repeated the same step thousands of times and spent £4,000. Every single step worked, so no error was logged. What would have caught it on Saturday morning?",
+    options: [
+      "An alert when one job uses far more steps or money than usual.",
+      "An alert for every error, sent to the whole team by email and by text message.",
+      "A weekly report of the total cost, sent to the finance team every Monday.",
+      "A check of how good the final answers were, once each job had finished.",
+    ],
+    answer: 0,
+    why: "Nothing failed, so watching for errors shows nothing. What stood out was the amount of work in one job. A report on Monday comes after the money is spent, and a job that never ends never reaches a check at the end. A hard limit on steps would also have stopped it.",
+  },
 ]
