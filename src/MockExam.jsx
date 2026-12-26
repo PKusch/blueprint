@@ -10,6 +10,7 @@ const size = Math.min(EXAM.questions, QUESTIONS.length)
 export default function MockExam({ onFinish, onPractise, onIdea }) {
   const [paper, setPaper] = useState(null)
   const [picks, setPicks] = useState({})
+  const [marked, setMarked] = useState(new Set()) // questions to come back to
   const [at, setAt] = useState(0)
   const [left, setLeft] = useState(0)
   const [result, setResult] = useState(null)
@@ -45,7 +46,7 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
   const start = () => {
     const p = buildMock(QUESTIONS, Math.random, size, loadLast())
     saveLast(p)
-    setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setAt(0)
+    setPaper(p); setLeft(timeLimit(p.length)); setPicks({}); setMarked(new Set()); setAt(0)
   }
 
   if (!paper) {
@@ -95,6 +96,11 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
     )
   }
 
+  const toggleMark = (id) => setMarked((m) => {
+    const next = new Set(m)
+    if (!next.delete(id)) next.add(id)
+    return next
+  })
   const q = paper[at]
   const shown = arrange(q)
   return (
@@ -118,11 +124,12 @@ export default function MockExam({ onFinish, onPractise, onIdea }) {
         {at < paper.length - 1
           ? <button type="button" onClick={() => setAt(at + 1)}>Next</button>
           : <button type="button" onClick={finish}>Hand in</button>}
+        <button type="button" className="secondary" aria-pressed={marked.has(q.id)} onClick={() => toggleMark(q.id)}>{marked.has(q.id) ? 'Remove the mark' : 'Mark to come back'}</button>
         {at < paper.length - 1 && <button type="button" className="secondary" onClick={finish}>Hand in now</button>}
       </div>
       <nav className="jump" aria-label="Jump to a question">
         {paper.map((x, i) => (
-          <button key={x.id} type="button" aria-current={i === at ? 'true' : undefined} className={picks[x.id] !== undefined ? 'done' : ''} onClick={() => setAt(i)}>{i + 1}</button>
+          <button key={x.id} type="button" aria-current={i === at ? 'true' : undefined} className={`${picks[x.id] !== undefined ? 'done' : ''} ${marked.has(x.id) ? 'marked' : ''}`} aria-label={`Question ${i + 1}${picks[x.id] !== undefined ? ', answered' : ''}${marked.has(x.id) ? ', marked' : ''}`} onClick={() => setAt(i)}>{i + 1}</button>
         ))}
       </nav>
     </section>
