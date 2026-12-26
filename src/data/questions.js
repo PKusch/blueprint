@@ -1205,4 +1205,42 @@ export const QUESTIONS = [
     answer: 0,
     why: "Tuesday's questions may simply have been easier. With the same questions for both, the prompt is the only thing that differs. A large gap does not help when two things changed at once.",
   },
+  {
+    id: 'q-rootcause-tax', skill: 'rootcause',
+    stem: "Asked for the same price twice, an assistant gives it once with tax and once without. The log shows the same correct price list both times. Line 4 of the instructions says \"include tax\", and line 20 says \"show prices before tax\". What is the cause?",
+    options: [
+      "The instructions contradict each other. Decide which line is right and remove the other.",
+      "The search is unreliable. Replace it with one that finds the price list more often.",
+      "Claude made the price up. Tell it to use only the price list when it answers.",
+      "The model is too small. Move to a larger one that can handle both lines.",
+    ],
+    answer: 0,
+    why: "Follow the log in order. The search brought back the right list each time, and both answers come from it, so nothing was made up. What is left is two lines that cannot both be obeyed. A larger model would still have to pick one.",
+  },
+  {
+    id: 'q-costopt-reports', skill: 'costopt',
+    stem: "Four fifths of an assistant's bill is for the text it writes. Each answer is a two-page report, and staff say they only read the first paragraph. What should be tried first?",
+    options: [
+      "Ask for one short paragraph, with the full report only when somebody wants it.",
+      "Cache the instructions, because text that repeats is always the first place to look for savings.",
+      "Send fewer documents with each question, so that there is less for Claude to read.",
+      "Ask staff to read the whole report, so that the money is not wasted.",
+    ],
+    answer: 0,
+    why: "Look at where the money goes: what Claude writes, which costs more per token than what it reads. Most of it is not used, so cutting it loses nothing. Caching and sending fewer documents both work on the other fifth of the bill.",
+    source: 'https://platform.claude.com/docs/en/about-claude/pricing',
+  },
+  {
+    id: 'q-migration-forgotten', skill: 'migration',
+    stem: "A team moved its main app to a new model in good time. On the day the old model was retired, a small job that runs at night stopped working. What should the team have done?",
+    options: [
+      "Made a list of everything that used the old model before the move.",
+      "Moved the main app later, closer to the day on which the old model was retired.",
+      "Asked for the old model to be kept running for a few more weeks.",
+      "Chosen a larger model for the main app, so that it could do the night job as well.",
+    ],
+    answer: 0,
+    why: "Once a model is retired, requests to it fail, and that includes the jobs nobody remembers. The docs describe how to check which models your account still uses. Do that when the retirement is announced, and not on the day.",
+    source: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+  },
 ]
