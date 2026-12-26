@@ -1358,4 +1358,41 @@ export const QUESTIONS = [
     answer: 0,
     why: "The rule is about names leaving, so the control has to act before anything is sent. With zero data retention the names have still left. An instruction to Claude comes too late, because Claude has already received them. A log shows what was sent and does not stop it.",
   },
+  {
+    id: 'q-guardrail-advice', skill: 'guardrail',
+    stem: "A bank's assistant must not give personal investment advice. A filter blocks questions that ask for it. Even so, harmless questions about savings sometimes end with \"you should buy this fund\". Where is a check missing?",
+    options: [
+      "On the answers, before the customer sees them.",
+      "On the questions, with a longer list of words that the filter should block.",
+      "At the sign-in page, so that only customers of the bank can ask a question.",
+      "On the fund list, by removing the funds that the assistant mentions most often.",
+    ],
+    answer: 0,
+    why: "The questions were fine; the answers were not. A check on what goes in cannot catch something that only appears in what comes out. A longer list of blocked words would stop more honest customers and still miss this. Customers who have signed in would get the same advice.",
+  },
+  {
+    id: 'q-risk-shared', skill: 'risk',
+    stem: "A live customer chat and a nightly report job share one company-wide limit on use of Claude. Next month the report job will run at noon and be ten times larger. What is the main risk, and the control?",
+    options: [
+      "The job uses up the limit and the chat stops. Give the job a lower limit of its own.",
+      "The report will be less accurate. Ask the team to check it by hand for the first month.",
+      "The chat will learn from the reports. Keep the two sets of instructions in separate files.",
+      "The job will cost more. Ask for the bill once a week and not once a month.",
+    ],
+    answer: 0,
+    why: "When two jobs draw on the same limit, the hungry one can starve the other, and here the other one faces customers. The docs describe setting a limit for one part of the company (a workspace). The higher cost is real, but it is planned and it stops nobody. Moving the job back to the night would help too.",
+    source: 'https://platform.claude.com/docs/en/api/rate-limits',
+  },
+  {
+    id: 'q-bias-rural', skill: 'bias',
+    stem: "An assistant suggests delivery times. It is right for city addresses and often wrong for villages. The instructions treat both the same, and the test covers both. The past deliveries it learns from are almost all in cities. What is the cause, and the fix?",
+    options: [
+      "The data. Add enough village deliveries, then measure both groups again.",
+      "The instructions. Tell Claude to be equally accurate for cities and for villages.",
+      "The test. Leave the villages out of it, because they bring the average down.",
+      "The villages. Tell customers there that delivery times cannot be given.",
+    ],
+    answer: 0,
+    why: "Go through the three possible causes. The instructions are neutral and the test did its job, because it showed the gap. What is left is the data, which says almost nothing about villages. An instruction cannot supply facts that are missing. Leaving villages out of the test hides the gap again.",
+  },
 ]
